@@ -24,11 +24,11 @@ export function FinalCTA() {
           >
             <Link href="/contact">Demander un devis</Link>
           </Button>
-          <BookingButton className="px-6" label="Demander un audit gratuit" />
+          <BookingButton className="px-6" label="Parler de mon projet" />
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <Reassure icon={<Clock className="h-4 w-4" />} text="Sans engagement • Réponse sous 48h" />
+          <Reassure icon={<Clock className="h-4 w-4" />} text="Sans engagement" />
           <Reassure icon={<CheckCircle2 className="h-4 w-4" />} text="Devis détaillé et transparent" />
           <Reassure icon={<Phone className="h-4 w-4" />} text="Premier échange téléphonique offert" />
         </div>

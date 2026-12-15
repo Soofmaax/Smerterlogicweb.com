@@ -9,13 +9,14 @@ import { SITE_URL, absoluteUrl, COMPANY_NAME, PHONE_NUMBER_PUBLIC } from "@/conf
 
 export const dynamic = "force-static";
 
-type Params = { params: { ville: string } };
+type Params = { params: Promise<{ ville: string }> };
 
 export async function generateStaticParams() {
   return getAllLocalCitySlugs().map((slug) => ({ ville: slug }));
 }
 
-export async function generateMetadata({ params }: Params) {
+export async function generateMetadata({ params: routeParams }: Params) {
+  const params = await routeParams;
   const city = getLocalCityBySlug(params.ville);
   if (!city) {
     return {
@@ -91,7 +92,7 @@ const faqForCityRefonte = (cityName: string) => {
     },
     {
       q: `Combien de temps dure une refonte à ${cityName} ?`,
-      a: `Pour une TPE ou un artisan, comptez en moyenne 3–6 semaines selon l’ampleur du site et la rapidité des validations. L’enchaînement classique: audit initial, plan d’actions, refonte, tests et déploiement.`,
+      a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
     },
     {
       q: `Puis‑je conserver mon contenu ?`,
@@ -107,7 +108,7 @@ const faqForCityRefonte = (cityName: string) => {
       },
       {
         q: "Combien de temps dure un projet de création ou de refonte de site à Niort ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes et les maquettes. Pour une refonte avec beaucoup de contenus à reprendre, on est plutôt sur 6 à 8 semaines.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       },
       {
         q: "Puis-je modifier moi-même mon site après la refonte ?",
@@ -204,7 +205,8 @@ const faqForCityRefonte = (cityName: string) => {
   return items;
 };
 
-export default function CityRefontePage({ params }: Params) {
+export default async function CityRefontePage({ params: routeParams }: Params) {
+  const params = await routeParams;
   const city = getLocalCityBySlug(params.ville);
   if (!city) notFound();
 
@@ -547,7 +549,7 @@ export default function CityRefontePage({ params }: Params) {
             <Button asChild className="rounded-full" variant="secondary">
               <Link href={`/creation-site-internet/${city.slug}`}>Voir la création de site (neuf)</Link>
             </Button>
-            <BookingButton className="rounded-full" size="lg" label={`Réserver mon audit — ${city.name}`} />
+            <BookingButton className="rounded-full" size="lg" label={`Parler de mon projet — ${city.name}`} />
           </div>
         </div>
       </section>

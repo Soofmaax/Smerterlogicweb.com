@@ -79,32 +79,58 @@ export default function ServicesPage() {
 
       {/* Hero */}
       <section className="mx-auto max-w-3xl text-center">
-        <Badge variant="secondary" className="px-3 py-1">Services</Badge>
+        <Badge variant="secondary" className="px-3 py-1">
+          Services
+        </Badge>
         <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-5xl">
           Des Sites Web Pensés Pour Votre Activité
         </h1>
         <p className="mt-4 text-foreground/80">
-          Du site vitrine simple au site business complet. Choisissez la formule adaptée à vos besoins.
+          Du site vitrine simple au site business complet. Choisissez la formule adaptée à vos
+          besoins.
         </p>
       </section>
 
       {/* Visible breadcrumbs */}
       <Breadcrumbs
         className="mt-2"
-        items={[
-          { label: "Accueil", href: "/" },
-          { label: "Services" },
-        ]}
+        items={[{ label: "Accueil", href: "/" }, { label: "Services" }]}
       />
 
       {/* Offres principales */}
       <section id="offres" className="scroll-mt-24">
-        <ServicesOffers />
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            [
+              "vitrine",
+              "Création de site vitrine",
+              "Sur devis pour présenter vos services, horaires et coordonnées.",
+            ],
+            [
+              "refonte",
+              "Refonte du site",
+              "Sur devis pour revoir la navigation et adapter les pages aux usages mobiles.",
+            ],
+            [
+              "accompagnement",
+              "Mise à jour de site et fiche Google",
+              "99 € pour une page existante et une fiche Google : horaires, infos et photos à partir de vos éléments. Hors création et refonte. Prix HT ou TTC à confirmer avant publication.",
+            ],
+          ].map(([id, title, text]) => (
+            <article key={id} id={id} className="scroll-mt-28 rounded-2xl border bg-card p-5">
+              <h2 className="font-heading text-xl">{title}</h2>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* Comparatif visuel */}
       <section id="comparatif" className="mt-10 scroll-mt-24">
-        <ServicesCompare />
+        <p>
+          La mise à jour porte sur les éléments existants. Un projet de création ou de refonte fait
+          l’objet d’un devis distinct.
+        </p>
       </section>
 
       {/* Avis Google */}
@@ -145,10 +171,14 @@ export default function ServicesPage() {
       {/* CTA final */}
       <section className="mx-auto mt-2 w-full max-w-5xl px-0 py-12">
         <div className="rounded-[28px] card-elevated border bg-card p-6 text-center">
-          <h2 className="font-heading text-2xl font-semibold">Pas sûr de la formule adaptée&nbsp;?</h2>
-          <p className="mt-2 text-foreground/80">Envoyez-moi l’adresse de votre site, je vous aide à y voir plus clair.</p>
+          <h2 className="font-heading text-2xl font-semibold">
+            Pas sûr de la formule adaptée&nbsp;?
+          </h2>
+          <p className="mt-2 text-foreground/80">
+            Envoyez-moi l’adresse de votre site, je vous aide à y voir plus clair.
+          </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <BookingButton className="rounded-full" size="lg" label="Demander un audit gratuit" />
+            <BookingButton className="rounded-full" size="lg" label="Parler de mon projet" />
             <Button asChild className="rounded-full" variant="secondary">
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Prendre%20rendez-vous%20t%C3%A9l%C3%A9phonique`}
@@ -179,7 +209,10 @@ export default function ServicesPage() {
               Coût de la maintenance
             </Link>
             <span className="text-muted-foreground">•</span>
-            <Link href="/blog/contenu-forfait-maintenance-site-web" className="text-primary hover:underline">
+            <Link
+              href="/blog/contenu-forfait-maintenance-site-web"
+              className="text-primary hover:underline"
+            >
               Contenu d’un forfait
             </Link>
             <span className="text-muted-foreground">•</span>

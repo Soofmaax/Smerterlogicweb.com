@@ -414,7 +414,7 @@ function ProjectModal({ item, onClose }: { item: CaseItem | null; onClose: () =>
           </div>
           <div className="rounded-md border bg-muted/40 p-3 text-center">
             <div className="text-xs text-muted-foreground">Délai</div>
-            <div className="mt-1 text-lg font-semibold">{item.duration || "2–4 semaines"}</div>
+            <div className="mt-1 text-lg font-semibold">{item.duration || "Selon le projet"}</div>
           </div>
         </div>
 

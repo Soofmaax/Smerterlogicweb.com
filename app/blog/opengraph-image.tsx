@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function OpenGraphImageBlog() {
       >
         <div
           style={{
-            display: "inline-block",
+            display: "flex",
             padding: "8px 12px",
             borderRadius: 999,
             background:

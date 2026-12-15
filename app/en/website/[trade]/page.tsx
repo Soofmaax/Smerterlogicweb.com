@@ -8,7 +8,7 @@ import { SITE_URL, BRAND_DOMAIN } from "@/config/site";
 export const dynamic = "force-dynamic";
 
 type PageProps = {
-  params: { trade: string };
+  params: Promise<{ trade: string }>;
 };
 
 const LABELS: Record<string, string> = {
@@ -27,7 +27,8 @@ const BENEFITS: Record<string, string[]> = {
   "general-contractor": ["Project showcase", "Simple quote requests", "Service pages (SEO)"],
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: PageProps): Promise<Metadata> {
+  const params = await routeParams;
   const label = LABELS[params.trade] || params.trade;
   const title = `Website for ${label}: Get More Qualified Leads`;
   const desc = `Fast ${label.toLowerCase()} websites with local SEO and conversion in mind. Get more qualified inquiries in 90 days.`;
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function TradePageEN({ params }: PageProps) {
+export default async function TradePageEN({ params: routeParams }: PageProps) {
+  const params = await routeParams;
   const trade = params.trade;
   const label = LABELS[trade] || trade;
   const benefits = BENEFITS[trade] || [];
@@ -96,10 +98,7 @@ export default function TradePageEN({ params }: PageProps) {
         )}
       </section>
 
-      {/* Testimonials (EN) */}
-      <section className="mt-10">
-        <TestimonialsSimpleEN />
-      </section>
+      <Link href="/en/projects" className="underline">See the projects</Link>
     </div>
   );
 }

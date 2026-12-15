@@ -67,11 +67,6 @@ export const projectsFR: ProjectsData = {
       ],
       sector: "Artisans & TPE",
       city: "Île‑de‑France",
-      duration: "3–4 semaines",
-      images: [
-        "https://bmsventouse.fr/images/hero-background-custom.jpg",
-        "https://bmsventouse.fr/images/hero-background-custom.jpg",
-      ],
     },
     {
       id: "mb-fretservices",
@@ -79,18 +74,12 @@ export const projectsFR: ProjectsData = {
       tags: ["Statique", "SEO", "Performance"],
       description:
         "Site vitrine pour un transitaire spécialisé sur les corridors France–Congo et France–Angola : fret maritime conteneurs, déménagements internationaux, envoi de véhicules et flux B2B.",
-      url: "https://mb-fretservices.com",
       kpis: [
         { label: "Type de site", value: "Vitrine B2B international" },
         { label: "Secteur", value: "Transport & logistique" },
       ],
       sector: "Artisans & TPE",
       city: "France / Afrique centrale",
-      duration: "3–5 semaines",
-      images: [
-        "https://mb-fretservices.com/images/hero-maritime.jpg",
-        "https://mb-fretservices.com/images/hero-maritime.jpg",
-      ],
     },
   ],
 };

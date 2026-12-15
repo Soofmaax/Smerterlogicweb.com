@@ -249,10 +249,10 @@ export function Chatbot() {
           .
         </>
       ],
-      [/d[ée]lai|combien de temps/, <>Essentiel: 2‑3 semaines, Professionnel: 4‑6 semaines, Premium: 8‑12 semaines (après réception contenus).</>],
+      [/d[ée]lai|combien de temps/, <>Calendrier établi au devis (après réception contenus).</>],
       [/wordpress|wix/, <>Wix: lent/limité; WordPress: maintenance et sécurité. Mon approche: statique sur‑mesure — rapide, sécurisée et simple d’usage.</>],
       [/maintenance|bug|support/, <>Support prioritaire inclus selon offre. Option <strong>Formule Évolution</strong> possible (1h/mois cumulable, monitoring, tweaks), sur devis.</>],
-      [/h[ée]bergement|serveur/, <>Hébergement Netlify gratuit à vie; pas de maintenance obligatoire. Option <strong>Formule Évolution</strong> si souhaitée.</>],
+      [/h[ée]bergement|serveur/, <>Hébergement défini au devis; pas de maintenance obligatoire. Option <strong>Formule Évolution</strong> si souhaitée.</>],
       [/seo|google|r[ée]f[ée]rencement/, <>SEO on‑page inclus. Les résultats naturels prennent 2‑3 mois. Je vous forme aux bonnes pratiques.</>],
       [/publicit[ée]|ads|adwords/, <>Pas obligatoire. Le SEO suffit souvent aux artisans locaux; la pub peut accélérer si besoin.</>],
       [/analytics|stat/, <>Suivi des visiteurs (GA4/Plausible) selon offre. Tableau simple et clair.</>],
@@ -261,7 +261,7 @@ export function Chatbot() {
     if (hit) return hit[1];
     return (
       <>
-        Merci pour votre message. Pour une réponse précise, laissez votre email — je reviens vers vous sous 24h.
+        Merci pour votre message. Pour une réponse précise, laissez votre email.
         <div className="mt-2">
           <QuickButton onClick={() => goQuestion()}>Laisser mon email</QuickButton>
         </div>

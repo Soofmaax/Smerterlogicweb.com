@@ -55,22 +55,6 @@ export default function ShowcasePage() {
     />,
   ];
 
-  // 2) Testimonials
-  const testimonials = [
-    <figure key="t1" className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-      <blockquote className="text-lg italic">“Réactif et pro. Notre visibilité a clairement progressé en 2 mois.”</blockquote>
-      <figcaption className="mt-2 text-sm text-foreground/70">— Claire, Boulangerie du Centre</figcaption>
-    </figure>,
-    <figure key="t2" className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-      <blockquote className="text-lg italic">“Le site est rapide, simple à mettre à jour et les demandes entrent régulièrement.”</blockquote>
-      <figcaption className="mt-2 text-sm text-foreground/70">— Marc, Entreprise de Plomberie</figcaption>
-    </figure>,
-    <figure key="t3" className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-      <blockquote className="text-lg italic">“On a enfin un site clair qui convertit. Très satisfait de l’accompagnement.”</blockquote>
-      <figcaption className="mt-2 text-sm text-foreground/70">— Sonia, Coach Sportive</figcaption>
-    </figure>,
-  ];
-
   // 3) Image gallery (fullscreen photos)
   const gallery = [
     <div key="g1" className="overflow-hidden rounded-2xl border shadow-sm">
@@ -126,23 +110,7 @@ export default function ShowcasePage() {
         />
       </section>
 
-      <section className="mb-12">
-        <h2 className="mb-3 font-heading text-2xl font-semibold">2) Testimonials</h2>
-        <Carousel
-          items={testimonials}
-          centerEmphasis
-          autoplay
-          intervalMs={5000}
-          ariaLabel="Carousel témoignages"
-          labels={{
-            prev: "Témoignage précédent",
-            next: "Témoignage suivant",
-            counter: (i, t) => `Avis ${i + 1} / ${t}`,
-            slideAria: (i, t) => `Témoignage ${i + 1} sur ${t}`,
-            skip: "Passer le carrousel d'avis",
-          }}
-        />
-      </section>
+
 
       <section>
         <h2 className="mb-3 font-heading text-2xl font-semibold">3) Image gallery</h2>

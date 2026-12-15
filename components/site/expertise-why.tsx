@@ -68,7 +68,7 @@ export function ExpertiseWhy() {
         <Block
           icon={<CheckCircle2 className="h-5 w-5" />}
           title="Performance technique"
-          desc="Sites ultra-rapides qui apparaissent en premier sur Google. Vos clients trouvent votre entreprise facilement."
+          desc="Des pages structurées pour présenter votre activité aux internautes et aux moteurs de recherche."
           counter={counters[0]}
         />
         <Block

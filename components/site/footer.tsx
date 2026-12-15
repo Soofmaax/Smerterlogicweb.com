@@ -277,21 +277,6 @@ export function Footer() {
                 </li>
               ) : null}
               {/* Cookie preferences: allow user to reopen consent banner */}
-              <li>
-                <button
-                  type="button"
-                  className="text-muted-foreground transition-colors hover:text-foreground underline underline-offset-2"
-                  onClick={() => {
-                    try {
-                      // Clear consent cookie and refresh to trigger banner
-                      document.cookie = "cookie_consent=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax";
-                    } catch {}
-                    window.location.reload();
-                  }}
-                >
-                  {isEn ? "Cookie preferences" : "Préférences cookies"}
-                </button>
-              </li>
             </ul>
           </nav>
         </div>

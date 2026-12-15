@@ -4,9 +4,11 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   experimental: {
+    cpus: 2,
     optimizePackageImports: ["lucide-react"],
   },
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "bmsventouse.fr" },
@@ -17,38 +19,31 @@ const nextConfig = {
   // Build a minimal standalone server for custom hosting platforms (e.g., Docker, generic PaaS).
   // Safe to keep for Vercel as well.
   output: "standalone",
-  i18n: {
-    locales: ["fr", "en"],
-    defaultLocale: "fr",
-    localeDetection: false,
-  },
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://plausible.io https://analytics.umami.is https://analytics.ahrefs.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://snap.licdn.com https://static.hotjar.com https://script.hotjar.com",
-      "connect-src 'self' https://plausible.io https://analytics.umami.is https://analytics.ahrefs.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://px.ads.linkedin.com https://www.facebook.com https://connect.facebook.net https://graph.facebook.com https://region1.hotjar.com https://api.sanity.io https://apicdn.sanity.io https://cdn.sanity.io https://afuqy886.api.sanity.io wss:",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "script-src 'self' 'unsafe-inline'",
+      "connect-src 'self'",
+      "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://www.gstatic.com https://www.google-analytics.com https://px.ads.linkedin.com https://www.facebook.com https://cdn.sanity.io https://bmsventouse.fr https://mb-fretservices.com",
-      "font-src 'self' data: https://fonts.gstatic.com",
-      "frame-src 'self' https://www.google.com https://www.googletagmanager.com",
+      "font-src 'self' data:",
+      "frame-src 'self'",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
       "upgrade-insecure-requests",
-      "report-to csp-endpoint",
-      "report-uri /api/csp-report",
     ].join("; ");
 
     return [
       {
         source: "/(.*)",
         headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          { key: "Report-To", value: '{"group":"csp-endpoint","max_age":10886400,"endpoints":[{"url":"https://www.smarterlogicweb.com/api/csp-report"}],"include_subdomains":true}' },
           { key: "Content-Security-Policy", value: csp },
         ],
       },
@@ -71,8 +66,8 @@ const nextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/sitemap.xml", destination: "/sitemap" },
-      { source: "/robots.txt", destination: "/robots" },
+      { source: "/icon-192", destination: "/preview-icons/192.png" },
+      { source: "/icon-512", destination: "/preview-icons/512.png" },
     ];
   },
   async redirects() {

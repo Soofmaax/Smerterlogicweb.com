@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const size = {
   width: 1200,
   height: 630,
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
       >
         <div
           style={{
-            display: "inline-block",
+            display: "flex",
             padding: "8px 12px",
             borderRadius: 999,
             background: "linear-gradient(135deg, rgba(34,211,238,0.35) 0%, rgba(99,102,241,0.35) 100%)",

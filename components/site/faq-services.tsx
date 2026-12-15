@@ -23,7 +23,7 @@ export function FAQServices() {
     {
       q: "Quels délais si je signe aujourd’hui ?",
       a:
-        "Essentiel: 2–3 semaines. Professionnel: 4–6 semaines. Premium: 8–12 semaines. Démarrage sous 1 semaine (2 semaines pour Premium).",
+        "Le calendrier est défini ensemble au devis selon le contenu et les validations nécessaires.",
     },
     {
       q: "Puis-je payer en plusieurs fois ?",

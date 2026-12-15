@@ -18,7 +18,7 @@ type BookingButtonProps = {
  * their site and email for an asynchronous audit.
  */
 export function BookingButton({
-  label = "Demander un audit gratuit",
+  label = "Parler de mon projet",
   size = "lg",
   className,
 }: BookingButtonProps) {

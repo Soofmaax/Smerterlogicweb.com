@@ -54,7 +54,7 @@ const rows: { label: string; cells: Cell[] }[] = [
   },
   {
     label: "Delivery timeline",
-    cells: [{ type: "text", value: "2–3 weeks" }, { type: "text", value: "4–6 weeks" }, { type: "text", value: "8–12 weeks" }],
+    cells: [{ type: "text", value: "Agreed in the proposal" }, { type: "text", value: "Agreed in the proposal" }, { type: "text", value: "Agreed in the proposal" }],
   },
   {
     label: "Technical maintenance",

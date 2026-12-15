@@ -37,7 +37,7 @@ export default function AssociationApplicationENPage() {
         <Reveal className="reveal-fade-up">
           <p className="mt-3 text-foreground/80">
             You represent a nonprofit, collective or impact‑driven project and need a website? Describe your situation,
-            goals and constraints — I’ll reply within 48 hours to see what’s possible.
+            goals and constraints so we can discuss what is possible.
           </p>
         </Reveal>
         <AssociationApplicationForm />

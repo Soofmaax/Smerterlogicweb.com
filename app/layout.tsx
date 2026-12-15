@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Anonymous_Pro, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { UXEnhancer } from "@/components/site/ux-enhancer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
-import { CookieConsent } from "@/components/site/cookie-consent";
-import { AnalyticsLoader } from "@/components/site/analytics-loader";
-import { MarketingLoader } from "@/components/site/marketing-loader";
-import { GA4PageviewTracker } from "@/components/site/ga-pageview";
-import { AutoEvents } from "@/components/site/auto-events";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import { EasterEggs } from "@/components/site/easter-eggs";
-import { AssistantOverlay } from "@/components/site/assistant-overlay";
 import { GyroTilt } from "@/components/site/gyro-tilt";
 import {
   SITE_URL,
@@ -23,19 +15,22 @@ import {
   PHONE_NUMBER_PUBLIC,
 } from "@/config/site";
 
-import Script from "next/script";
-import { Suspense } from "react";
 import { headers } from "next/headers";
 
-const anonymousPro = Anonymous_Pro({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const anonymousPro = localFont({
+  src: [
+    { path: "./fonts/anonymous-pro-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/anonymous-pro-latin-700-normal.woff2", weight: "700" }
+  ],
   display: "swap",
   variable: "--font-anonymous-pro",
 });
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const dmSans = localFont({
+  src: [
+    { path: "./fonts/dm-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/dm-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/dm-sans-latin-700-normal.woff2", weight: "700" }
+  ],
   display: "swap",
   variable: "--font-dm-sans",
 });
@@ -92,8 +87,8 @@ export const metadata: Metadata = {
     google: "icboO_CSLrw9wrG8c_4iRbw6jy6W1WItmeJOM-e3npg",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 
@@ -160,21 +155,16 @@ export const viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const provider = (process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || "plausible").toLowerCase();
-  const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || "smarterlogicweb.com";
-  const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_SRC || "https://analytics.umami.is/script.js";
-  const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5X2V579H";
-  const headersList = headers();
+  const headersList = await headers();
   let pathname =
+    headersList.get("x-pathname") ||
     headersList.get("x-nextjs-matched-path") ||
     headersList.get("x-matched-path") ||
-    headersList.get("x-pathname") ||
     headersList.get("x-invoke-path") ||
     headersList.get("x-original-url") ||
     "";
@@ -194,51 +184,6 @@ export default function RootLayout({
         <link rel="me" href="mailto:sonia@smarterlogicweb.com" />
       </head>
       <body className={`${anonymousPro.variable} ${dmSans.variable} bg-background text-foreground antialiased font-sans`}>
-        {/* Google Tag Manager (consent default denied) */}
-        {provider === "gtm" ? (
-          <>
-            <Script id="gtm-consent-default" strategy="beforeInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{
-  ad_storage:'denied',
-  analytics_storage:'denied',
-  functionality_storage:'denied',
-  personalization_storage:'denied',
-  security_storage:'granted',
-  ad_user_data:'denied',
-  ad_personalization:'denied'
-});`}
-            </Script>
-            {/* Google Tag Manager */}
-            <Script id="gtm-init" strategy="beforeInteractive">
-              {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${gtmId}');`}
-            </Script>
-            {/* Google Tag Manager (noscript) */}
-            <noscript
-              dangerouslySetInnerHTML={{
-                __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
-              }}
-            />
-          </>
-        ) : null}
-
-        
-
-        {/* Analytics (loaded client-side only after consent) */}
-        <AnalyticsLoader />
-        {/* GA4 page_view tracker (after consent) */}
-        <Suspense fallback={null}>
-          <GA4PageviewTracker />
-        </Suspense>
-        {/* Auto events: CTA, outbound links, file downloads (after consent) */}
-        <AutoEvents />
-        {/* Marketing pixels (Meta/LinkedIn/Hotjar) loaded only after marketing consent */}
-        <MarketingLoader />
-
         <UXEnhancer />
         <ScrollProgress />
         
@@ -256,11 +201,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* Right-hand friendly floating actions removed on request (mobile clutter) */}
 
         {/* Easter Eggs (fun, non-intrusive) */}
-        <EasterEggs />
-        <AssistantOverlay />
         {/* Cookie consent (shown when using GA/GTM or others) */}
-        <CookieConsent />
-        <SpeedInsights />
       </body>
     </html>
   );

@@ -36,7 +36,7 @@ export default function CandidatureAssociationPage() {
         </Reveal>
         <Reveal className="reveal-fade-up">
           <p className="mt-3 text-foreground/80">
-            Vous représentez une association, un collectif ou un projet à impact et vous avez besoin d’un site ? Décrivez votre situation, vos objectifs et vos contraintes — je vous réponds sous 48h pour voir ce qui est possible.
+            Vous représentez une association, un collectif ou un projet à impact et vous avez besoin d’un site ? Décrivez votre situation, vos objectifs et vos contraintes pour échanger sur les possibilités.
           </p>
         </Reveal>
         <AssociationApplicationForm />

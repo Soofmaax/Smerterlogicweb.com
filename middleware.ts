@@ -13,9 +13,11 @@ export function middleware(req: NextRequest) {
     return res;
   }
 
-  return NextResponse.next();
+  const headers = new Headers(req.headers);
+  headers.set("x-pathname", pathname);
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {
-  matcher: ["/site.webmanifest"],
+  matcher: ["/site.webmanifest", "/en/:path*"],
 };

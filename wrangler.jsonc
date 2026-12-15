@@ -1,0 +1,10 @@
+{
+  "name": "smarterlogicweb-recette",
+  "minify": true,
+  "main": "preview-worker.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": false }
+}

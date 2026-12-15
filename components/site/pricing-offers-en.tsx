@@ -20,7 +20,7 @@ const PLANS_EN: Plan[] = [
       "Semi‑custom template",
       "Basic technical SEO",
       "Contact form + Maps + SSL",
-      "Netlify hosting free for life",
+      "Hosting specified in the proposal",
       "Domain included for 1 year",
       "Email support for 1 month",
     ],
@@ -114,7 +114,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         </ul>
 
         <div className="mt-auto pt-4">
-          <BookingButton className="w-full h-11 md:h-12 text-base" label="Request a free audit" />
+          <BookingButton className="w-full h-11 md:h-12 text-base" label="Discuss my project" />
         </div>
       </div>
     </article>

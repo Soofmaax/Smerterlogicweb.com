@@ -10,13 +10,14 @@ import { SITE_URL, absoluteUrl, COMPANY_NAME, PHONE_NUMBER_PUBLIC } from "@/conf
 
 export const dynamic = "force-static";
 
-type Params = { params: { ville: string } };
+type Params = { params: Promise<{ ville: string }> };
 
 export async function generateStaticParams() {
   return getAllLocalCitySlugs().map((slug) => ({ ville: slug }));
 }
 
-export async function generateMetadata({ params }: Params) {
+export async function generateMetadata({ params: routeParams }: Params) {
+  const params = await routeParams;
   const city = getLocalCityBySlug(params.ville);
   if (!city) {
     return {
@@ -128,7 +129,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
     },
     {
       q: `Combien de temps pour créer un site professionnel à ${cityName} ?`,
-      a: `Pour une TPE ou un artisan, un site vitrine statique se réalise en 2–4 semaines en moyenne, après validation du devis et réception des contenus. Les projets plus complets (cas clients, FAQ, bilingue) peuvent s'étaler sur 4–6 semaines.`,
+      a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
     },
     {
       q: `Votre approche convient‑elle aux secteurs ${firstSector ? firstSector.toLowerCase() : "locaux"} ?`,
@@ -148,7 +149,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Niort ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes et les maquettes. Pour une refonte avec beaucoup de contenus à reprendre, on est plutôt sur 6 à 8 semaines.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       },
       {
         q: "Puis-je modifier moi-même mon site après la mise en ligne ?",
@@ -169,7 +170,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Brive-la-Gaillarde ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes et les maquettes. Les projets plus riches en contenus (cas clients, blog) peuvent s’étaler sur 6 à 8 semaines.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       }
     );
   }
@@ -186,7 +187,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Cholet ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes, les visuels et les maquettes. Les projets plus complets avec plus de contenus ou de preuves peuvent s’étaler sur 6 à 8 semaines.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       }
     );
   }
@@ -203,7 +204,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Vannes ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes, les visuels et les maquettes. En période de haute saison touristique, on peut adapter le planning pour limiter l’impact sur votre activité.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       }
     );
   }
@@ -220,7 +221,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Paris ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes, les visuels et les maquettes. L’objectif est de garder un rythme raisonnable malgré la charge de vos dossiers.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       },
       {
         q: "Un site vitrine à Paris doit-il forcément coûter 15 000€ ou plus ?",
@@ -432,7 +433,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
       },
       {
         q: "Combien de temps dure un projet de création de site à Montauban ?",
-        a: "Pour un site vitrine simple, comptez en général 3 à 5 semaines, selon la rapidité avec laquelle vous validez les textes, les visuels et les maquettes. Les projets plus complets avec plus de contenus ou de preuves peuvent s’étaler sur 6 à 8 semaines.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       }
     );
   }
@@ -440,7 +441,8 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
   return items;
 };
 
-export default function CityServicePage({ params }: Params) {
+export default async function CityServicePage({ params: routeParams }: Params) {
+  const params = await routeParams;
   const city = getLocalCityBySlug(params.ville);
   if (!city) notFound();
 
@@ -474,13 +476,6 @@ export default function CityServicePage({ params }: Params) {
       areaServed: [city.name, ...city.satellites],
     },
     areaServed: [city.name, ...city.satellites],
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "EUR",
-      lowPrice: "1490",
-      highPrice: "4990",
-      availability: "https://schema.org/InStock",
-    },
   };
 
   const faqSchema = {
@@ -651,7 +646,7 @@ export default function CityServicePage({ params }: Params) {
 
       {/* Intro CTA */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <BookingButton className="rounded-full" size="lg" label={`Demander un audit gratuit — ${city.name}`} />
+        <BookingButton className="rounded-full" size="lg" label={`Parler de mon projet — ${city.name}`} />
         <Button asChild className="rounded-full" variant="secondary">
           <Link href="/contact">Demander un devis</Link>
         </Button>
@@ -1115,7 +1110,7 @@ export default function CityServicePage({ params }: Params) {
             <Button asChild className="rounded-full" variant="secondary">
               <Link href="/services">Voir nos services</Link>
             </Button>
-            <BookingButton className="rounded-full" size="lg" label={`Réserver mon audit — ${city.name}`} />
+            <BookingButton className="rounded-full" size="lg" label={`Parler de mon projet — ${city.name}`} />
           </div>
         </div>
       </section>

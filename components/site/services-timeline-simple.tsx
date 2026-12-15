@@ -5,9 +5,9 @@ import { Reveal } from "@/components/site/reveal";
 import { MessageSquare, FileText, Code, Rocket } from "lucide-react";
 
 const steps = [
-  { title: "Audit gratuit", subtitle: "48h", desc: "On discute de vos besoins, j'analyse votre situation.", Icon: MessageSquare },
+  { title: "Audit gratuit", subtitle: "Premier échange", desc: "On discute de vos besoins, j'analyse votre situation.", Icon: MessageSquare },
   { title: "Devis personnalisé", subtitle: "Tarif fixe", desc: "Proposition claire, sans surprise.", Icon: FileText },
-  { title: "Création", subtitle: "2–4 semaines", desc: "Je vous tiens informé, vous validez à chaque étape.", Icon: Code },
+  { title: "Création", subtitle: "Selon le projet", desc: "Je vous tiens informé, vous validez à chaque étape.", Icon: Code },
   { title: "Livraison & formation", subtitle: "Incluse", desc: "Site en ligne + formation à la gestion.", Icon: Rocket },
 ];
 

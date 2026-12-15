@@ -18,7 +18,7 @@ export function AfterFirstYear() {
             <h3 className="font-heading text-lg font-semibold">Sites statiques = pas de maintenance obligatoire</h3>
           </div>
           <p className="mt-2 text-sm text-foreground/80">
-            Hébergement Netlify gratuit à vie, domaine offert 1 an. Pas de base de données, pas de plugins — sécurité intrinsèque et site qui tourne des années sans mises à jour.
+            Hébergement défini au devis, domaine offert 1 an. Pas de base de données, pas de plugins — sécurité intrinsèque et site qui tourne des années sans mises à jour.
           </p>
         </div>
 

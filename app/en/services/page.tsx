@@ -37,47 +37,61 @@ export default function ServicesPage() {
       </div>
 
       <div className="mx-auto max-w-3xl text-center">
-        <Badge variant="secondary" className="px-3 py-1">Offer</Badge>
+        <Badge variant="secondary" className="px-3 py-1">
+          Offer
+        </Badge>
         <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-5xl">
           Custom sites — simple, fast, focused on results.
         </h1>
         <p className="mt-4 text-foreground/80">
-          Clean interfaces, fast, SEO‑optimised and easy to maintain. You focus on your work — I handle the rest.
+          Clean interfaces, fast, SEO‑optimised and easy to maintain. You focus on your work — I
+          handle the rest.
         </p>
       </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        <div id="vitrine" className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28">
+        <div
+          id="vitrine"
+          className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28"
+        >
           <h3 className="font-heading text-xl font-semibold">Fast showcase site</h3>
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
             <li>Next.js + Tailwind CSS</li>
             <li>Core pages: Home, Services, About, Contact</li>
             <li>Technical SEO, Lighthouse performance</li>
-            <li>Delivery in 2–3 weeks</li>
+            <li>Quoted individually</li>
           </ul>
         </div>
-        <div id="refonte" className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28">
+        <div
+          id="refonte"
+          className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28"
+        >
           <h3 className="font-heading text-xl font-semibold">Redesign & optimisation</h3>
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
             <li>UX, accessibility (WCAG) and performance audits</li>
             <li>Cleaner design, stronger visual hierarchy</li>
-            <li>Improved search ranking</li>
-            <li>Migration to Next.js when relevant</li>
+            <li>Review of search visibility</li>
+            <li>Quoted individually</li>
           </ul>
         </div>
-        <div id="accompagnement" className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28">
-          <h3 className="font-heading text-xl font-semibold">Ongoing support</h3>
+        <div
+          id="accompagnement"
+          className="rounded-[28px] card-elevated border bg-card p-6 shadow-sm scroll-mt-28"
+        >
+          <h3 className="font-heading text-xl font-semibold">
+            Website and Google Business Profile update
+          </h3>
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
-            <li>Updates, content, evolutions</li>
-            <li>A/B improvements and conversion tracking</li>
-            <li>Priority support</li>
-            <li>Flexible monthly retainer</li>
+            <li>€99 for one existing page and one Google Business Profile.</li>
+            <li>Hours, information and photos updated from supplied materials.</li>
+            <li>Excludes creation and redesign.</li>
+            <li>Tax treatment to be confirmed before publication.</li>
           </ul>
         </div>
       </div>
 
       <div className="mt-10 flex flex-col items-center gap-3 justify-center">
-        <BookingButton className="rounded-full" size="lg" label="Request a free audit" />
+        <BookingButton className="rounded-full" size="lg" label="Discuss my project" />
         <Button asChild size="lg" className="rounded-full">
           <TrackedLink
             href={`mailto:${CONTACT_EMAIL}?subject=Web%20services%20quote`}

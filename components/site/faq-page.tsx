@@ -73,12 +73,12 @@ const CATEGORIES: Category[] = [
       {
         id: "q-delais-temps",
         q: "Combien de temps pour créer mon site ?",
-        a: "Site Vitrine : 2-3 semaines. Site Business : 3-4 semaines. Site Premium : 4-6 semaines. Après validation du devis et réception de tous vos contenus.",
+        a: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       },
       {
         id: "q-delais-collab",
         q: "Comment se passe la collaboration ?",
-        a: "4 étapes : audit gratuit (48h) → devis personnalisé → création avec validations régulières → livraison + formation.",
+        a: "4 étapes : échange initial → devis personnalisé → création avec validations régulières → livraison + formation.",
       },
       {
         id: "q-delais-contenus",
@@ -391,7 +391,7 @@ export function FAQPage() {
         {/* Final CTA */}
         <div className="mt-8 rounded-[24px] border bg-card p-6">
           <h3 className="font-heading text-2xl font-semibold">Vous Ne Trouvez Pas Votre Réponse ?</h3>
-          <p className="mt-2 text-foreground/80">Appelez‑moi ou envoyez un message. Je réponds sous 24h.</p>
+          <p className="mt-2 text-foreground/80">Appelez‑moi ou envoyez un message.</p>
           <MagneticZone>
             <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row">
               <Link

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/site/reveal";
 import { FAQPage } from "@/components/site/faq-page";
 import { BookingButton } from "@/components/site/booking-modal";
@@ -40,7 +41,7 @@ const faqSchema = {
       name: "Combien de temps faut-il pour créer un site vitrine statique ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pour une TPE ou un cabinet, il faut en moyenne 3 à 5 semaines entre la validation du devis et la mise en ligne, si les contenus sont fournis dans un délai raisonnable. Les projets plus complets (beaucoup de contenus, bilingue, cas clients) peuvent s’étaler sur 6 à 8 semaines.",
+        text: "Le calendrier dépend du contenu à préparer et des validations. Nous le convenons ensemble au devis.",
       },
     },
     {
@@ -138,7 +139,7 @@ export default function FAQ() {
       <FAQPage />
 
       <div className="mt-10 flex justify-center">
-        <BookingButton className="rounded-full" label="Demander un audit gratuit" />
+        <BookingButton className="rounded-full" label="Parler de mon projet" />
       </div>
 
       <FinalCTA />
@@ -151,21 +152,21 @@ export default function FAQ() {
             Devis, maintenance et refonte — quelques ressources clés :
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
-            <a href="/contact" className="text-primary hover:underline">
+            <Link href="/contact" className="text-primary hover:underline">
               Demander un devis pour votre site vitrine
-            </a>
+            </Link>
             <span className="text-muted-foreground">•</span>
-            <a href="/blog/cout-maintenance-site-web" className="text-primary hover:underline">
+            <Link href="/blog/cout-maintenance-site-web" className="text-primary hover:underline">
               Coût de la maintenance d’un site web
-            </a>
+            </Link>
             <span className="text-muted-foreground">•</span>
-            <a href="/blog/forfait-maintenance-site-vitrine" className="text-primary hover:underline">
+            <Link href="/blog/forfait-maintenance-site-vitrine" className="text-primary hover:underline">
               Contenu d’un forfait maintenance TPE
-            </a>
+            </Link>
             <span className="text-muted-foreground">•</span>
-            <a href="/blog/refonte-wordpress-vers-site-statique-migration-seo" className="text-primary hover:underline">
+            <Link href="/blog/refonte-wordpress-vers-site-statique-migration-seo" className="text-primary hover:underline">
               Refonte WordPress vers site statique (migration SEO)
-            </a>
+            </Link>
           </div>
         </div>
       </section>

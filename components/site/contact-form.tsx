@@ -1,416 +1,154 @@
 "use client";
 
-import * as React from "react";
-import { useForm } from "react-hook-form";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { useSearchParams } from "next/navigation";
 
-type Props = {
-  locale: "fr" | "en";
-  action: string;
-};
-
-type Fields = {
-  firstName: string;
-  email: string;
-  website: string;
-  phone: string;
-  metier: string;
-  city?: string;
-  consent: boolean;
-  "bot-field"?: string;
-};
-
-export function ContactForm({ locale, action }: Props) {
-  const searchParams = useSearchParams();
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting, isValid, touchedFields },
-    watch,
-    setValue,
-  } = useForm<Fields>({ mode: "onChange" });
-
-  const onSubmit = async (_: Fields, e?: React.BaseSyntheticEvent) => {
-    const form = e?.target as HTMLFormElement | undefined;
-    if (form) form.submit();
+export function ContactForm({ locale }: { locale: "fr" | "en" }) {
+  const fr = locale === "fr";
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const locked = useRef(false);
+  const key = useRef("");
+  const names = ["name", "email", "message", "website", "phone"] as const;
+  const labels = {
+    name: fr ? "Nom" : "Name",
+    email: "E-mail",
+    message: fr ? "Votre besoin ou votre message" : "Your project or message",
+    website: fr ? "Site web (facultatif)" : "Website (optional)",
+    phone: fr ? "Téléphone (facultatif)" : "Phone (optional)",
   };
-
-  const t = {
-    firstName: locale === "fr" ? "Prénom" : "First name",
-    email: "Email",
-    website: locale === "fr" ? "Site web (URL)" : "Website (URL)",
-    phone: locale === "fr" ? "Téléphone (optionnel)" : "Phone (optional)",
-    metier: locale === "fr" ? "Métier" : "Trade",
-    city: locale === "fr" ? "Ville (optionnel)" : "City (optional)",
-    send: locale === "fr" ? "Recevoir un audit par email" : "Get my audit by email",
-    sending: locale === "fr" ? "Envoi en cours..." : "Sending...",
-    required: locale === "fr" ? "Champ requis." : "Required field.",
-    reassurance:
-      locale === "fr"
-        ? "✓ Sans engagement ✓ Réponse sous 24h ✓ Audit par email"
-        : "✓ No commitment ✓ Reply within 24h ✓ Audit by email",
-    invalidPhone: locale === "fr" ? "Numéro invalide (ex: 06 12 34 56 78)." : "Invalid phone number.",
-    invalidEmail: locale === "fr" ? "Email invalide." : "Invalid email.",
-    invalidWebsite:
-      locale === "fr"
-        ? "URL de site invalide (ex: https://votre-site.fr)."
-        : "Invalid website URL (e.g. https://your-site.com).",
-    placeholderFirst: locale === "fr" ? "Votre prénom" : "Your first name",
-    placeholderEmail: locale === "fr" ? "vous@exemple.fr" : "you@example.com",
-    placeholderWebsite: locale === "fr" ? "https://votre-site.fr" : "https://your-site.com",
-    placeholderPhone: locale === "fr" ? "06 12 34 56 78" : "+33 6 12 34 56 78",
-    placeholderCity: locale === "fr" ? "Votre ville" : "Your city",
-    consentLabel:
-      locale === "fr"
-        ? <>En soumettant ce formulaire, vous acceptez le traitement de vos données conformément à notre{" "}
-            <a href="/politique-de-confidentialite" className="underline">politique de confidentialité</a>.
-          </>
-        : <>By submitting this form, you agree to the processing of your data in accordance with our{" "}
-            <a href="/en/privacy-policy" className="underline">privacy policy</a>.
-          </>,
-    mustAccept: locale === "fr" ? "Veuillez accepter la politique de confidentialité." : "Please accept the privacy policy.",
-  };
-
-  // Prefill from localStorage, URL params, and referrer
-  React.useEffect(() => {
+  const invalid = fr ? "Vérifiez ce champ." : "Please check this field.";
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (locked.current) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const report = (issues: Record<string, string>) => {
+      setErrors(issues);
+      setStatus(fr ? "Certains champs sont à corriger." : "Please correct the highlighted fields.");
+      (form.elements.namedItem(Object.keys(issues)[0]) as HTMLElement)?.focus();
+    };
+    const issues: Record<string, string> = {};
+    for (const field of Array.from(form.elements)) {
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+        if (!field.validity.valid || (field.required && !field.value.trim()))
+          issues[field.name] = field.validationMessage || invalid;
+      }
+    }
+    if (Object.keys(issues).length) return report(issues);
+    locked.current = true;
+    setBusy(true);
+    setErrors({});
+    setStatus("");
     try {
-      const lf = (k: string) => {
-        try {
-          return localStorage.getItem(k) || "";
-        } catch {
-          return "";
-        }
-      };
-
-      const urlFirst = searchParams?.get("first") || searchParams?.get("prenom") || searchParams?.get("firstName") || "";
-      const urlEmail = searchParams?.get("email") || "";
-      const urlWebsite = searchParams?.get("site") || searchParams?.get("website") || searchParams?.get("url") || "";
-      const urlPhone = searchParams?.get("phone") || searchParams?.get("tel") || "";
-      const urlMetier = searchParams?.get("metier") || searchParams?.get("trade") || "";
-      const urlCity = searchParams?.get("city") || "";
-
-      const fromReferrer = (() => {
-        if (typeof document === "undefined") return "";
-        const ref = document.referrer || "";
-        const mFr = ref.match(/\/site-web\/([^/?#]+)/i);
-        const mEn = ref.match(/\/en\/website\/([^/?#]+)/i);
-        const slug = (mFr?.[1] || mEn?.[1] || "").toLowerCase();
-        if (!slug) return "";
-        const mapFR: Record<string, string> = {
-          plombier: "Plombier",
-          electricien: "Électricien",
-          boulanger: "Boulanger",
-          coiffeur: "Coiffeur",
-          "artisan-batiment": "Artisan du Bâtiment",
-        };
-        const mapEN: Record<string, string> = {
-          plumber: "Plumber",
-          electrician: "Electrician",
-          baker: "Baker",
-          hairdresser: "Hairdresser",
-          "general-contractor": "General Contractor",
-        };
-        return (locale === "fr" ? mapFR[slug] : mapEN[slug]) || "";
-      })();
-
-      const initialFirst = urlFirst || lf("contact:firstName");
-      const initialEmail = urlEmail || lf("contact:email");
-      const initialWebsite = urlWebsite || lf("contact:website");
-      const initialPhone = urlPhone || lf("contact:phone");
-      const initialMetier = urlMetier || fromReferrer || lf("contact:metier");
-      const initialCity = urlCity || lf("contact:city");
-
-      if (initialFirst) setValue("firstName", initialFirst, { shouldValidate: true });
-      if (initialEmail) setValue("email", initialEmail, { shouldValidate: true });
-      if (initialWebsite) setValue("website", initialWebsite, { shouldValidate: true });
-      if (initialPhone) setValue("phone", initialPhone, { shouldValidate: true });
-      if (initialMetier) setValue("metier", initialMetier, { shouldValidate: true });
-      if (initialCity) setValue("city", initialCity, { shouldValidate: true });
+      key.current ||= crypto.randomUUID();
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": key.current },
+        body: JSON.stringify({ ...Object.fromEntries(data), consent: data.has("consent") }),
+      });
+      const result = await res.json();
+      if (res.status === 422 && result.errors?.length) {
+        report(Object.fromEntries(result.errors.map((name: string) => [name, invalid])));
+      } else if (!res.ok) {
+        throw new Error();
+      } else {
+        setStatus(
+          result.simulated
+            ? fr
+              ? "Simulation réussie. Aucun e-mail envoyé."
+              : "Test successful. No email was sent."
+            : fr
+              ? "Demande transmise."
+              : "Request submitted."
+        );
+        form.reset();
+        key.current = "";
+      }
     } catch {
-      // ignore
+      setStatus(
+        fr
+          ? "Envoi indisponible. Réessayez ou utilisez le lien e-mail."
+          : "Sending is unavailable. Try again or use the email link."
+      );
+    } finally {
+      locked.current = false;
+      setBusy(false);
     }
-  }, [searchParams, setValue, locale]);
-
-  // Persist as user types
-  const firstNameVal = watch("firstName");
-  const emailVal = watch("email");
-  const websiteVal = watch("website");
-  const phoneVal = watch("phone");
-  const metierVal = watch("metier");
-  const cityVal = watch("city");
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:firstName", firstNameVal || "");
-    } catch {}
-  }, [firstNameVal]);
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:email", emailVal || "");
-    } catch {}
-  }, [emailVal]);
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:website", websiteVal || "");
-    } catch {}
-  }, [websiteVal]);
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:phone", phoneVal || "");
-    } catch {}
-  }, [phoneVal]);
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:metier", metierVal || "");
-    } catch {}
-  }, [metierVal]);
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem("contact:city", cityVal || "");
-    } catch {}
-  }, [cityVal]);
-
-  const validatePhone = (val: string) => {
-    const raw = String(val || "");
-    if (!raw.trim()) return true; // optional
-    const sanitized = raw.replace(/[\s.()-]/g, "");
-    if (locale === "fr") {
-      const ok = /^(\+33|0)[1-9]\d{8}$/.test(sanitized);
-      return ok || t.invalidPhone;
-    }
-    const ok = /^[+]?[\d\s().-]{6,}$/.test(raw);
-    return ok || t.invalidPhone;
-  };
-
-  const validateEmail = (val: string) => {
-    const raw = String(val || "").trim();
-    if (!raw) return t.required;
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
-    return ok || t.invalidEmail;
-  };
-
-  const validateWebsite = (val: string) => {
-    const raw = String(val || "").trim();
-    if (!raw) return t.required;
-    const ok = /^https?:\/\//i.test(raw) || /^[\w.-]+\.[a-z]{2,}/i.test(raw);
-    return ok || t.invalidWebsite;
-  };
-
+  }
+  const control = "mt-1 block w-full rounded-md border bg-background p-3";
   return (
     <form
       name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      action={action}
-      className="mt-4 grid gap-4"
-      onSubmit={handleSubmit(onSubmit)}
+      method="post"
+      action="/api/contact"
+      noValidate
+      onSubmit={submit}
+      onChange={() => {
+        key.current = "";
+      }}
+      className="mt-6 grid gap-4"
     >
-      <input type="hidden" name="form-name" value="contact" />
-      <p className="hidden">
-        <label>Don’t fill: <input {...register("bot-field")} /></label>
+      <p>
+        {fr
+          ? "Recette privée : utilisez des données fictives. Envoi simulé, sans conservation."
+          : "Private preview: use fictional details. Submissions are simulated and discarded."}
       </p>
-
-      {/* Prénom */}
-      <div className="grid gap-2">
-        <div className="relative fl-group">
+      <fieldset disabled={busy} className="grid min-w-0 gap-4">
+        {names.map((name) => {
+          const props = {
+            id: name,
+            name,
+            required: ["name", "email", "message"].includes(name),
+            "aria-invalid": !!errors[name],
+            "aria-describedby": errors[name] ? name + "-error" : undefined,
+            className: control,
+          };
+          return (
+            <div key={name}>
+              <label htmlFor={name}>{labels[name]}</label>
+              {name === "message" ? (
+                <textarea {...props} rows={5} maxLength={4000} />
+              ) : (
+                <input
+                  {...props}
+                  type={name === "email" ? "email" : name === "phone" ? "tel" : "text"}
+                  maxLength={{ name: 100, email: 254, website: 2048, phone: 32 }[name]}
+                />
+              )}
+              {errors[name] && (
+                <p id={name + "-error"} className="text-sm">
+                  {errors[name]}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        <input type="text" hidden name="bot-field" autoComplete="off" />
+        <label>
           <input
-            id="firstName"
-            className={`peer fl-input h-11 w-full rounded-md border bg-background px-3 outline-none ring-offset-background transition-colors input-glow placeholder-transparent
-            ${errors.firstName ? "border-red-400" : "border-foreground/20"}
-            `}
-            placeholder=" "
-            {...register("firstName", { required: t.required })}
-          />
-          <label
-            htmlFor="firstName"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200
-            peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-foreground
-            peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
-          >
-            {t.firstName}
-          </label>
-          {touchedFields.firstName && !errors.firstName ? (
-            <CheckCircle2 className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-green-500 transition-transform duration-300" />
-          ) : null}
-        </div>
-        {errors.firstName && <div className="text-sm text-red-500">{errors.firstName.message}</div>}
-      </div>
-
-      {/* Email */}
-      <div className="grid gap-2">
-        <div className="relative fl-group">
-          <input
-            id="email"
-            type="email"
-            className={`peer fl-input h-11 w-full rounded-md border bg-background px-3 outline-none ring-offset-background transition-colors input-glow placeholder-transparent
-            ${errors.email ? "border-red-400" : "border-foreground/20"}
-            `}
-            placeholder=" "
-            {...register("email", {
-              required: t.required,
-              validate: validateEmail,
-            })}
-          />
-          <label
-            htmlFor="email"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200
-            peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-foreground
-            peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
-          >
-            {t.email}
-          </label>
-          {touchedFields.email && !errors.email ? (
-            <CheckCircle2 className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-green-500 transition-transform duration-300" />
-          ) : null}
-        </div>
-        {errors.email && <div className="text-sm text-red-500">{errors.email.message}</div>}
-      </div>
-
-      {/* Site web */}
-      <div className="grid gap-2">
-        <div className="relative fl-group">
-          <input
-            id="website"
-            className={`peer fl-input h-11 w-full rounded-md border bg-background px-3 outline-none ring-offset-background transition-colors input-glow placeholder-transparent
-            ${errors.website ? "border-red-400" : "border-foreground/20"}
-            `}
-            placeholder=" "
-            {...register("website", {
-              required: t.required,
-              validate: validateWebsite,
-            })}
-          />
-          <label
-            htmlFor="website"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200
-            peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-foreground
-            peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
-          >
-            {t.website}
-          </label>
-          {touchedFields.website && !errors.website ? (
-            <CheckCircle2 className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-green-500 transition-transform duration-300" />
-          ) : null}
-        </div>
-        {errors.website && <div className="text-sm text-red-500">{errors.website.message}</div>}
-      </div>
-
-      {/* Téléphone (optionnel) */}
-      <div className="grid gap-2">
-        <div className="relative fl-group">
-          <input
-            id="phone"
-            type="tel"
-            className={`peer fl-input h-11 w-full rounded-md border bg-background px-3 outline-none ring-offset-background transition-colors input-glow placeholder-transparent
-            ${errors.phone ? "border-red-400" : "border-foreground/20"}
-            `}
-            placeholder=" "
-            {...register("phone", {
-              validate: validatePhone,
-            })}
-          />
-          <label
-            htmlFor="phone"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200
-            peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-foreground
-            peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
-          >
-            {t.phone}
-          </label>
-          {touchedFields.phone && !errors.phone ? (
-            <CheckCircle2 className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-green-500 transition-transform duration-300" />
-          ) : null}
-        </div>
-        {errors.phone && <div className="text-sm text-red-500">{errors.phone.message}</div>}
-      </div>
-
-      {/* Métier */}
-      <div className="grid gap-2">
-        <div className="relative">
-          <select
-            id="metier"
-            className={`h-11 w-full rounded-md border bg-background px-3 text-sm outline-none ring-offset-background transition-colors
-            ${errors.metier ? "border-red-400" : "border-foreground/20"}
-            `}
-            {...register("metier", { required: t.required })}
-            defaultValue=""
-          >
-            <option value="" disabled>{t.metier}</option>
-            <option value="Plombier">{locale === "fr" ? "Plombier" : "Plumber"}</option>
-            <option value="Électricien">{locale === "fr" ? "Électricien" : "Electrician"}</option>
-            <option value="Boulanger">{locale === "fr" ? "Boulanger" : "Baker"}</option>
-            <option value="Coiffeur">{locale === "fr" ? "Coiffeur" : "Hairdresser"}</option>
-            <option value="Artisan du Bâtiment">{locale === "fr" ? "Artisan du Bâtiment" : "General Contractor"}</option>
-            <option value="Autre">{locale === "fr" ? "Autre" : "Other"}</option>
-          </select>
-        </div>
-        {errors.metier && <div className="text-sm text-red-500">{errors.metier.message}</div>}
-      </div>
-
-      {/* Ville (optionnel) */}
-      <div className="grid gap-2">
-        <div className="relative fl-group">
-          <input
-            id="city"
-            className="peer fl-input h-11 w-full rounded-md border border-foreground/20 bg-background px-3 outline-none ring-offset-background transition-colors input-glow placeholder-transparent"
-            placeholder=" "
-            {...register("city")}
-          />
-          <label
-            htmlFor="city"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-200
-            peer-focus:top-1.5 peer-focus:text-xs peer-focus:text-foreground
-            peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-foreground"
-          >
-            {t.city}
-          </label>
-        </div>
-      </div>
-
-      {/* Consentement RGPD */}
-      <div className="mt-2">
-        <label htmlFor="consent" className="flex items-start gap-2 text-sm">
-          <input
-            id="consent"
             type="checkbox"
-            className="mt-1 h-4 w-4 rounded border-foreground/30"
-            {...register("consent", { required: true })}
-          />
-          <span>{t.consentLabel}</span>
+            name="consent"
+            required
+            aria-invalid={!!errors.consent}
+            aria-describedby={errors.consent ? "consent-error" : undefined}
+          />{" "}
+          {fr
+            ? "J’accepte le traitement de ma demande."
+            : "I agree to the processing of my request."}
         </label>
-        {errors.consent && (
-          <div className="mt-1 text-sm text-red-500">{t.mustAccept}</div>
-        )}
-      </div>
-
-      <div>
-        <Button
-          type="submit"
-          className="rounded-full"
-          variant="cta"
-          disabled={!isValid || isSubmitting}
-        >
-          {isSubmitting ? (
-            <span className="inline-flex items-center gap-2">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              {t.sending}
-            </span>
-          ) : (
-            t.send
-          )}
+        {errors.consent && <p id="consent-error">{errors.consent}</p>}
+        <a className="underline" href={fr ? "/politique-de-confidentialite" : "/en/privacy-policy"}>
+          {fr ? "Confidentialité" : "Privacy policy"}
+        </a>
+        <Button type="submit" variant="cta" disabled={busy}>
+          {fr ? "Tester ma demande" : "Test my request"}
         </Button>
-        <p className="mt-2 text-xs text-muted-foreground">{t.reassurance}</p>
-      </div>
+      </fieldset>
+      <p role="status" aria-live="polite">
+        {status}
+      </p>
     </form>
   );
 }
-     

@@ -25,7 +25,7 @@ export default function FAQENPage() {
     <section className="mx-auto w-full max-w-3xl px-6 py-16 md:py-24">
       <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl">FAQ</h1>
       <p className="mt-4 text-lg leading-relaxed text-foreground/80">
-        Practical answers to the most frequent questions. If you don’t find your answer, contact me — I reply within 24h.
+        Practical answers to the most frequent questions. If you don’t find your answer, contact me.
       </p>
 
       <div className="mt-8 space-y-6">
@@ -48,7 +48,7 @@ export default function FAQENPage() {
         <div className="rounded-lg border bg-card p-6">
           <h2 className="font-heading text-xl font-semibold">Timelines</h2>
           <ul className="mt-2 list-disc pl-5 text-foreground/80">
-            <li>Showcase site: 2–3 weeks; Business: 3–4 weeks; Premium: 4–6 weeks.</li>
+            <li>The schedule is agreed with you in the proposal.</li>
             <li>Process: free audit → tailored quote → design + integration → delivery + training.</li>
             <li>You provide content (copy, visuals); I can help if needed (optional add‑ons).</li>
           </ul>
@@ -71,7 +71,7 @@ export default function FAQENPage() {
           <h2 className="font-heading text-xl font-semibold">SEO & results</h2>
           <ul className="mt-2 list-disc pl-5 text-foreground/80">
             <li>Technical SEO included; natural ranking impact in ~2–3 months.</li>
-            <li>Clear content + fast performance = more qualified leads. Typical +30–50% enquiries after 3 months.</li>
+            <li>Clear content + fast performance = more qualified leads.</li>
             <li>Optional ads to accelerate; not mandatory for local artisans/SMBs.</li>
           </ul>
         </div>
@@ -79,7 +79,7 @@ export default function FAQENPage() {
 
       <div className="mt-8 rounded-[24px] border bg-card p-6">
         <h3 className="font-heading text-2xl font-semibold">Didn’t find your answer?</h3>
-        <p className="mt-2 text-foreground/80">Ask me — I answer within 24h.</p>
+        <p className="mt-2 text-foreground/80">Ask me about your project.</p>
         <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             href="/en/contact"

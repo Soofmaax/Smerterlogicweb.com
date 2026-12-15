@@ -1,0 +1,2 @@
+# Keep historical local environment values out of text diffs.
+.env.local -diff

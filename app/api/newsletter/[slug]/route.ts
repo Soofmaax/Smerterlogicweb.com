@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
+import newsletters from "@/lib/generated/newsletters.json";
 import { getAllPosts } from "@/lib/blog-source";
 import { SITE_URL, BRAND_DOMAIN } from "@/config/site";
 
@@ -102,14 +100,13 @@ function renderCTA(cta: any) {
   )}</a></p>`;
 }
 
-export async function GET(_: Request, { params }: { params: { slug: string } }) {
+export async function GET(_: Request, { params: routeParams }: { params: Promise<{ slug: string }> }) {
+  const params = await routeParams;
   const slug = params.slug;
-  const fp = path.join(process.cwd(), "content", "newsletter", `${slug}.md`);
-  if (!fs.existsSync(fp)) {
+  if (!Object.hasOwn(newsletters, slug)) {
     return new NextResponse("Not found", { status: 404 });
   }
-  const raw = fs.readFileSync(fp, "utf8");
-  const parsed = matter(raw);
+  const parsed = newsletters[slug as keyof typeof newsletters];
   const fm = parsed.data as any;
   const introHtml = parsed.content;
 

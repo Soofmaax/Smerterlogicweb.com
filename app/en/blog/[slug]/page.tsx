@@ -10,7 +10,8 @@ import { absoluteUrl, COMPANY_NAME, SITE_URL } from "@/config/site";
 
 export const revalidate = 60;
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params: routeParams }: { params: Promise<{ slug: string }> }) {
+  const params = await routeParams;
   const all = getAllPosts();
   const published = getPublishedPostsBurst(all, "en");
   const post = published.find((p) => p.slug === params.slug);
@@ -58,7 +59,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function BlogPostEN({ params }: { params: { slug: string } }) {
+export default async function BlogPostEN({ params: routeParams }: { params: Promise<{ slug: string }> }) {
+  const params = await routeParams;
   const all = getAllPosts();
   const published = getPublishedPostsBurst(all, "en");
   const post = published.find((p) => p.slug === params.slug);

@@ -29,3 +29,7 @@ lerna-debug.log*
 # Coverage & tests
 coverage/
 reports/
+.open-next/
+.wrangler/
+.dev.vars*
+lib/generated/

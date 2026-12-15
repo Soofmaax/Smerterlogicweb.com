@@ -144,7 +144,7 @@ export function HeroTyped() {
           </div>
           <div className="flex items-center gap-2 rounded-full border bg-card px-4 py-2">
             <CheckCircle2 className="h-4 w-4" />
-            <span>Devis détaillé sous 48 h</span>
+            <span>Devis adapté au projet</span>
           </div>
           <div className="flex items-center gap-2 rounded-full border bg-card px-4 py-2">
             <Rocket className="h-4 w-4" />

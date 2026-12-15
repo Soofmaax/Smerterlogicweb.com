@@ -6,7 +6,6 @@ export type StatItem = { value: string; label: string };
  */
 export const statsFR: StatItem[][] = [
   [
-    { value: "24h", label: "Délai de 1ère réponse (objectif)" },
     { value: "—", label: "Avis Google à venir" },
   ],
   [
@@ -18,7 +17,6 @@ export const statsFR: StatItem[][] = [
 
 export const statsEN: StatItem[][] = [
   [
-    { value: "24h", label: "1st response time (target)" },
     { value: "—", label: "Google reviews incoming" },
   ],
   [

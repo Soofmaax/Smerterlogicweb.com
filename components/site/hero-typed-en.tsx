@@ -55,7 +55,7 @@ export function HeroTypedEN() {
 
       <div className="mt-6">
         <Button asChild size="lg" variant="cta" className="w-full rounded-full md:w-auto">
-          <Link href="/en/contact">Get a free quote in 24h</Link>
+          <Link href="/en/contact">Discuss my project</Link>
         </Button>
       </div>
     </section>

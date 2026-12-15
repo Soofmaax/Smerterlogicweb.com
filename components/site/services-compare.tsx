@@ -83,9 +83,9 @@ const rows: { label: string; cells: Cell[] }[] = [
   {
     label: "Délai livraison",
     cells: [
-      { type: "text", value: "2–3 semaines" },
-      { type: "text", value: "4–6 semaines" },
-      { type: "text", value: "8–12 semaines" },
+      { type: "text", value: "Selon le projet" },
+      { type: "text", value: "Selon le projet" },
+      { type: "text", value: "Selon le projet" },
     ],
   },
   {

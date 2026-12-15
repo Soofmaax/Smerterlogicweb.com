@@ -1,10 +1,12 @@
+import { readFileSync } from "node:fs";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 export default function AppleIcon() {
+  const logo = "data:image/png;base64," + readFileSync("public/logo-blanc.png").toString("base64");
   return new ImageResponse(
     (
       <div
@@ -20,7 +22,7 @@ export default function AppleIcon() {
         }}
       >
         <img
-          src="/logo-blanc.png"
+          src={logo}
           alt="smarterlogicweb"
           width={144}
           height={144}

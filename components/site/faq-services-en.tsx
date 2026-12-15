@@ -23,7 +23,7 @@ export function FAQServicesEN() {
     {
       q: "What’s the timeline if I sign today?",
       a:
-        "Essential: 2–3 weeks. Professional: 4–6 weeks. Premium: 8–12 weeks. Project start within 1 week (2 weeks for Premium).",
+        "The schedule is agreed with you in the proposal.",
     },
     {
       q: "Can I pay in multiple installments?",

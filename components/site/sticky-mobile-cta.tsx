@@ -16,7 +16,7 @@ export function StickyMobileCTA() {
   const isInternal = true;
 
   // Label localized, aligned with async audit by email
-  const label = isEn ? "Request a free audit" : "Envoyer mon site pour audit gratuit";
+  const label = isEn ? "Discuss my project" : "Envoyer mon site pour audit gratuit";
 
   React.useEffect(() => {
     if (isContactPage) {

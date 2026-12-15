@@ -977,3 +977,8 @@ a.link-underline-strong::after {
   from { background-position: 0 0; }
   to   { background-position: 40px 0; }
 }
+/* Keep keyboard focus visible on links, menu controls and form fields. */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
