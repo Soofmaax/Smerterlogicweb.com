@@ -24,6 +24,7 @@ export const parisShowcase = {
       "href": "/blog/cafe-de-papa-boutique-woocommerce"
     }
   ],
-  "action": "Demander un devis pour mon site vitrine",
+  "action": "Demander un devis sur WhatsApp",
+  "quoteMessage": "Bonjour, j’aimerais un devis pour un site vitrine à Paris. Mon activité : … J’ai déjà un site / je pars de zéro. Merci !",
   "pitch": "Envoyez-moi votre activité, ce que vous voulez que les visiteurs puissent faire, et le lien de votre site si vous en avez déjà un. Je vous propose un périmètre et un devis."
 } as const;
