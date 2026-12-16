@@ -1,5 +1,6 @@
 """Recette sans transmission : Chrome intercepte et simule le script GTM."""
 from os import getenv
+from time import monotonic, sleep
 from playwright.sync_api import sync_playwright, expect
 
 BASE=getenv("SLW_TEST_URL", "http://127.0.0.1:3117")
@@ -29,7 +30,6 @@ def run(browser, width, english):
     manage.click()
     page.get_by_role("button",name=accept,exact=True).click()
     expect(page.locator("#slw-gtm")).to_have_count(1)
-    page.wait_for_function("document.querySelector('#slw-gtm') !== null")
     events=lambda:page.evaluate("(window.dataLayer || []).filter(r => typeof r.event === 'string')")
     assert [r["event"] for r in events()]==["gtm.js","slw_page_view"],events()
     assert events()[-1]["slw_page_location"]==BASE+contact,events()
@@ -52,7 +52,10 @@ def run(browser, width, english):
         # A regular Next Link must report exactly one new page view in the same document.
         page.locator('footer a[href="/services"]:visible').first.click()
         page.wait_for_url(BASE+"/services")
-        page.wait_for_function("window.dataLayer.filter(r=>r.event==='slw_page_view').length === 2")
+        end = monotonic() + 8
+        while len([r for r in events() if r["event"] == "slw_page_view"]) < 2 and monotonic() < end:
+            sleep(0.1)
+        assert len([r for r in events() if r["event"] == "slw_page_view"]) == 2, events()
         assert events()[-1]["slw_page_location"]==BASE+"/services"
     page.evaluate("document.cookie='_ga=demo; Path=/';document.cookie='_ga_LOCALTEST=demo; Path=/';")
     page.get_by_role("button",name="Manage cookies" if english else "Gérer les cookies").click()
