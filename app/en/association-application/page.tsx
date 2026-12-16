@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/site/reveal";
-import { BookingButton } from "@/components/site/booking-modal";
-import { FinalCTA } from "@/components/site/final-cta";
+import { AssociationContactActions } from "@/components/site/association-contact-actions";
 import { Particles } from "@/components/site/particles";
 import { SITE_URL } from "@/config/site";
 
@@ -39,10 +38,8 @@ export default function AssociationApplicationENPage() {
             goals and constraints so we can discuss what is possible.
           </p>
         </Reveal>
-        <a className="underline" href="https://wa.me/33744407973">Discuss your project on WhatsApp</a>
+        <AssociationContactActions locale="en" />
       </div>
-
-      <FinalCTA />
     </section>
   );
 }
