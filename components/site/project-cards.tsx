@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { casePath, getCase } from "@/config/blog-cases";
+import { charlotteCase, charlotteCasePath } from "@/config/blog-charlotte";
 
 export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean }) {
   const language = en ? "en" : "fr";
@@ -33,6 +34,16 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
           {en ? "Visit the shop" : "Visiter la boutique"}
         </a>
       </article>
+      {!en && (
+        <article id="charlotte" className="scroll-mt-32 card-elevated rounded-[28px] border bg-card p-6">
+          <h3 className="font-heading text-2xl">{charlotteCase.name}</h3>
+          <p className="my-4">{charlotteCase.description}</p>
+          <Link prefetch={false} href={charlotteCasePath} className="mb-2 block text-primary underline">
+            Lire le cas Charlotte Fleury
+          </Link>
+          <a className="text-primary underline" href={charlotteCase.website.href}>{charlotteCase.website.label}</a>
+        </article>
+      )}
       {full && (
         <article className="card-elevated rounded-[28px] border bg-card p-6">
           <h3 className="font-heading text-2xl">MB Fret Services</h3>
