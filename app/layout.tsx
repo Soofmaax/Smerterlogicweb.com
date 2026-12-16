@@ -196,7 +196,7 @@ export default async function RootLayout({
         <div className="flex min-h-screen flex-col">
           <Header />
           <main id="content" className="flex-1 snap-y">{children}</main>
-          <Footer />
+          <Footer reviewsConfigured={Boolean(process.env.GOOGLE_PLACES_API_KEY && process.env.GOOGLE_PLACE_ID)} />
         </div>
 
         {/* Right-hand friendly floating actions removed on request (mobile clutter) */}
