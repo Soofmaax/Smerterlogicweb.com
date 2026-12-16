@@ -4,8 +4,9 @@ const canonicalOrigin = `https://${canonicalHost}`;
 const publicPages = new Set([
   "/", "/services", "/projets", "/a-propos", "/contact", "/engagement-associatif",
   "/en", "/en/services", "/en/projects", "/en/about", "/en/contact", "/en/nonprofit-commitment",
-  // Only original, reviewed studies and their curated hubs. The legacy archive remains noindex.
+  // Only original, reviewed articles and their curated hubs. The legacy archive remains noindex.
   "/blog", "/blog/bms-ventousage-site-vitrine", "/blog/cafe-de-papa-boutique-woocommerce",
+  "/blog/fiche-google-ou-site-web-commerce",
   "/en/blog", "/en/blog/bms-ventousage-service-website", "/en/blog/cafe-de-papa-woocommerce-store",
 ]);
 
