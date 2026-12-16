@@ -1,3 +1,4 @@
+import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -119,6 +120,7 @@ export default function ServicesPage() {
           ].map(([id, title, text]) => (
             <article key={id} id={id} className="scroll-mt-28 rounded-2xl border bg-card p-5">
               <h2 className="font-heading text-xl">{title}</h2>
+              {id === "accompagnement" && <MaintenanceOfferPrice />}
               <p>{text}</p>
             </article>
           ))}

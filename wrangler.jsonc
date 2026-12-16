@@ -5,6 +5,7 @@
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "vars": { "SLW_PUBLIC_INDEXING": "on" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": false }
 }

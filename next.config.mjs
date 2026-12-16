@@ -20,10 +20,10 @@ const nextConfig = {
   // Safe to keep for Vercel as well.
   output: "standalone",
   async headers() {
-    const useGA = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === "ga" &&
-      /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID || "");
-    const analyticsScripts = useGA ? " https://www.googletagmanager.com" : "";
-    const analyticsConnections = useGA ? " https://*.google-analytics.com https://analytics.google.com" : "";
+    const useGTM = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === "gtm" &&
+      /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID || "");
+    const analyticsScripts = useGTM ? " https://www.googletagmanager.com" : "";
+    const analyticsConnections = useGTM ? " https://*.google-analytics.com https://analytics.google.com" : "";
     const csp = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'" + analyticsScripts,

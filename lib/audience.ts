@@ -1,18 +1,16 @@
-const SCRIPT_ID = "slw-ga4";
+const SCRIPT_ID = "slw-gtm";
 export const CONSENT_EVENT = "cookie-consent:open";
 export const CONSENT_COOKIE = "slw_audience_v1";
 
 type GoogleWindow = Window & {
-  dataLayer?: IArguments[];
-  gtag?: (...args: unknown[]) => void;
+  dataLayer?: (IArguments | Record<string, unknown>)[];
 };
 
 const googleWindow = () => window as GoogleWindow;
-const setDisabled = (id: string, value: boolean) =>
-  Reflect.set(window, "ga-disable-" + id, value);
 
-export function isMeasurementId(value: string) {
-  return /^G-[A-Z0-9]+$/.test(value);
+
+export function isContainerId(value: string) {
+  return /^GTM-[A-Z0-9]+$/.test(value);
 }
 
 export function getAudienceChoice() {
@@ -58,9 +56,8 @@ export function createAudienceTracker(id: string) {
   let lastLocation = "";
 
   function setAllowed(next: boolean) {
-    allowed = next && isMeasurementId(id);
-    if (!isMeasurementId(id)) return;
-    setDisabled(id, !allowed);
+    allowed = next && isContainerId(id) && getAudienceChoice() === true;
+    if (!isContainerId(id)) return;
     if (!allowed) {
       lastLocation = "";
       if (loaded) {
@@ -78,34 +75,31 @@ export function createAudienceTracker(id: string) {
     }
     if (loaded) return;
     const w = googleWindow();
-    w.dataLayer = [];
-    w.gtag = function () { w.dataLayer!.push(arguments); };
-    w.gtag("consent", "default", {
+    w.dataLayer ??= [];
+    function queueConsent(..._args: unknown[]) { w.dataLayer!.push(arguments); }
+    queueConsent("consent", "default", {
       analytics_storage: "granted",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    w.gtag("js", new Date());
-    w.gtag("config", id, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: analyticsLocation(location.href),
-      page_referrer: safeReferrer(),
+    w.dataLayer.push({
+      "gtm.start": Date.now(), event: "gtm.js",
+      slw_page_location: analyticsLocation(location.href), slw_page_referrer: safeReferrer(),
     });
     const script = document.createElement("script");
     script.id = SCRIPT_ID;
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
     document.head.append(script);
     loaded = true;
   }
 
   function send(name: "page_view" | "contact_click", pageLocation: string, extras = {}) {
     if (!allowed || getAudienceChoice() !== true) return;
-    googleWindow().gtag?.("event", name, {
-      send_to: id, page_location: pageLocation, page_referrer: safeReferrer(), ...extras,
+    googleWindow().dataLayer?.push({
+      event: "slw_" + name, slw_page_location: pageLocation,
+      slw_page_referrer: safeReferrer(), ...extras,
     });
   }
 
@@ -120,7 +114,7 @@ export function createAudienceTracker(id: string) {
     },
     contact(href: string, page: string) {
       const method = contactMethod(href);
-      if (method) send("contact_click", analyticsLocation(page), { contact_method: method });
+      if (method) send("contact_click", analyticsLocation(page), { slw_contact_method: method });
     },
   };
 }

@@ -69,6 +69,21 @@ export default function NonprofitCommitmentPage() {
             </div>
           </div>
 
+          <section aria-labelledby="skills-based-donation" className="mt-10">
+            <h2 id="skills-based-donation" className="font-heading text-2xl font-semibold">
+              Skills-based donations
+            </h2>
+            <p className="mt-3 text-foreground/80">
+              If your association works in the public interest, I can consider donating web services
+              in kind, depending on the project and my availability.
+            </p>
+            <p className="mt-3 text-foreground/80">
+              This is separate from paid work. We check the association’s eligibility and agree the
+              terms first. If the requirements are met, the association issues the donor business a
+              tax receipt.
+            </p>
+          </section>
+
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <BookingButton className="rounded-full" size="lg" label="Discuss my project" />
             <Button asChild size="lg" className="rounded-full">

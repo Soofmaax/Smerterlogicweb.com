@@ -1,35 +1,48 @@
-# Mesure d’audience du site Smarter Logic Web
+# Mesure d’audience de Smarter Logic Web : GTM → GA4
 
-Le code est inactif par défaut. Ne pas renseigner d’ID sur un site de recette public
-ni réutiliser l’ID d’un autre projet. Réutiliser la propriété GA4 du site si elle
-existe. Pour une recette avec une propriété de test dédiée, définir au build
-`NEXT_PUBLIC_ANALYTICS_PROVIDER=ga` et `NEXT_PUBLIC_GA_ID=G-…`.
+Le build reste inactif par défaut. Pour le test isolé, utiliser
+`NEXT_PUBLIC_ANALYTICS_PROVIDER=gtm NEXT_PUBLIC_GTM_ID=GTM-LOCALTEST` et intercepter le
+script Google. Pour le build public, après validation explicite, le seul
+conteneur prévu est `GTM-W2M3MCFT`; sa seule destination est `G-6582MTB4FE`.
+Ne pas ajouter un script gtag séparé, un iframe GTM, un déclencheur « tous les clics »
+ou une autre injection Cloudflare. Ne pas renseigner d’ID sur un aperçu public.
 
-## Avant activation
+## Espace de travail GTM (sans publication)
 
-- Dans la propriété GA4, **désactiver la mesure améliorée** (y compris les clics sortants),
-  les signaux Google et les fonctionnalités publicitaires. Le site envoie déjà
-  les événements nécessaires et ne transmet pas les coordonnées de contact.
-- Valider les mentions FR/EN et les réglages de conservation des données de la
-  propriété avant activation. Vérifier également l’absence d’un autre tag ou
-  d’une injection d’Analytics dans Cloudflare. Ne pas changer les DNS.
-- Comparer sur une fenêtre vierge : zéro requête Google avant choix, après refus
-  et après retrait; après accord, une page vue par changement de chemin et un
-  `contact_click` par clic WhatsApp/e-mail. Vérifier en réseau et dans DebugView.
-  Tester Android, iPhone et ordinateur. Vérifier les hôtes de collecte autorisés
-  par la CSP, les attributs de consentement et l’absence de numéros, adresses
-  e-mail ou chaînes de requête dans les charges utiles.
-- Test de reprise : la navigation après refus reste sans collecte; « Gérer les
-  cookies » permet de revenir sur son choix; après retrait la page recharge sans
-  le script et les cookies GA standards sont supprimés pour le domaine courant.
-- Les clics représentent une intention, pas un prospect confirmé. Réconcilier
-  les demandes reçues dans la boîte pro / WhatsApp sous forme de totaux, sans
-  exporter de données personnelles dans GA4.
-- Piloter chaque semaine les clics issus de Google (Search Console), les
-  visites mesurées (GA4, consentement uniquement), les clics par canal et les
-  vraies demandes reçues. Pour la Search Console, contrôler d’abord les
-  propriétés existantes et l’indexabilité réelle avant de soumettre le sitemap.
+- Créer les trois variables de couche de données `slw_page_location`,
+  `slw_page_referrer` et `slw_contact_method`. Utiliser le nom exact pour la
+  variable et la clé. Ne pas utiliser les variables GTM natives Page URL,
+  Referrer, Click URL ou Click Text pour l’envoi à Analytics.
+- Balise Google : `G-6582MTB4FE`, initialisation unique du conteneur,
+  `send_page_view=false`, `allow_google_signals=false`,
+  `allow_ad_personalization_signals=false`, `page_location={{slw_page_location}}`,
+  `page_referrer={{slw_page_referrer}}`. Exiger `analytics_storage`
+  et vérifier que les modes publicité restent refusés. Les champs d’URL nettoyés
+  sont disponibles dès l’événement d’initialisation du conteneur.
+- Balise GA4 `page_view`, déclencheur personnalisé exact `slw_page_view`.
+  Envoyer `page_location` et `page_referrer` depuis les deux variables nettoyées.
+- Balise GA4 `contact_click`, déclencheur personnalisé exact `slw_contact_click`.
+  Mêmes champs nettoyés, plus `contact_method={{slw_contact_method}}`
+  (`whatsapp` ou `email` uniquement). Exiger `analytics_storage` pour les
+  deux événements et vérifier l’ordre (configuration avant événements).
+- Le tableau GA4 peut utiliser une dimension personnalisée portée événement
+  `contact_method`. Un clic n’est pas un message reçu : ne pas le présenter
+  comme une demande confirmée.
 
-Sources : [Google, consentement mode de base](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr),
-[Google, éviter la collecte de données identifiantes](https://support.google.com/analytics/answer/6366371?hl=fr),
+## Vérification avant activation
+
+1. Désactiver la mesure améliorée dans le flux GA4 et vérifier Google Signals,
+   options publicitaires, destinations, conservation et notice de confidentialité FR/EN.
+2. En session vierge : zéro requête Google avant choix, après refus et après
+   retrait. Après accord, une page vue par chemin, un événement par clic et
+   aucune coordonnée, destination brute, requête d’URL ou fragment. Comparer
+   navigateur mobile et ordinateur, FR/EN. Tester les clics par clavier.
+3. Vérifier la configuration réelle du conteneur avec Tag Assistant en aperçu
+   privé puis le réseau et la destination dans une propriété de test. Ne pas
+   confondre le test local du site (script intercepté) avec cette vérification réelle.
+4. Revalider après publication et prévoir un retour arrière du build et de la
+   version GTM. Ne modifier ni DNS, ni messagerie.
+
+Sources : [Google, consentement de base](https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=fr),
+[Google, débogage de Tag Manager](https://support.google.com/tagmanager/answer/6107056?hl=fr),
 [CNIL, mesure d’audience](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience).

@@ -1,4 +1,5 @@
 import worker from "./.open-next/worker.js";
+import { getIndexingRoute, enableIndexingOnPublicResponse } from "./public-indexing.js";
 
 
 const icons = new Map([
@@ -26,6 +27,11 @@ export default {
         headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
       });
     }
-    return worker.fetch(request, env, ctx);
+    const indexingRoute = getIndexingRoute(request, env);
+    if (indexingRoute instanceof Response) return indexingRoute;
+    const response = await worker.fetch(request, env, ctx);
+    return indexingRoute === "public-page"
+      ? enableIndexingOnPublicResponse(request, response)
+      : response;
   },
 };

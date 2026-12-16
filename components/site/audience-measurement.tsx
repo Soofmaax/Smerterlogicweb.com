@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-  CONSENT_EVENT, createAudienceTracker, getAudienceChoice, isMeasurementId,
+  CONSENT_EVENT, createAudienceTracker, getAudienceChoice, isContainerId,
   saveAudienceChoice,
-} from "@/lib/slw-ga4";
+} from "@/lib/audience";
 
-const id = process.env.NEXT_PUBLIC_GA_ID || "";
-export const audienceEnabled = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === "ga" &&
-  isMeasurementId(id);
+const id = process.env.NEXT_PUBLIC_GTM_ID || "";
+export const audienceEnabled = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === "gtm" &&
+  isContainerId(id);
 
 function ActiveMeasurement({ english }: { english: boolean }) {
   const [visible, setVisible] = useState(false);
@@ -27,6 +27,7 @@ function ActiveMeasurement({ english }: { english: boolean }) {
     tracker.current ??= createAudienceTracker(id);
     function onChoiceRequest() { setVisible(true); }
     function onClick(event: MouseEvent) {
+      if (event.type === "auxclick" && event.button !== 1) return;
       const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (anchor instanceof HTMLAnchorElement)
         tracker.current?.contact(anchor.href, location.href);

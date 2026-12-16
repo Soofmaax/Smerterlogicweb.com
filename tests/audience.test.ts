@@ -2,19 +2,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   analyticsLocation, CONSENT_COOKIE, contactMethod, createAudienceTracker,
   getAudienceChoice, saveAudienceChoice,
-} from "@/lib/slw-ga4";
+} from "@/lib/audience";
 
 import { track } from "@/lib/analytics";
 
-const id = "G-EXAMPLE";
-const script = () => document.querySelector<HTMLScriptElement>("#slw-ga4");
-const events = () => ((window as unknown as { dataLayer?: IArguments[] }).dataLayer || [])
-  .map(row => Array.from(row)).filter(row => row[0] === "event");
+const id = "GTM-EXAMPLE";
+const script = () => document.querySelector<HTMLScriptElement>("#slw-gtm");
+const events = () => ((window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer || [])
+  .filter(row => typeof row.event === "string" && row.event.startsWith("slw_"));
 
 describe("analytics GA4 without pre-consent collection", () => {
   beforeEach(() => {
     document.cookie = CONSENT_COOKIE + "=; Max-Age=0; Path=/";
-    delete (window as unknown as { dataLayer?: IArguments[] }).dataLayer;
+    delete (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer;
     script()?.remove();
   });
   afterEach(() => script()?.remove());
@@ -41,9 +41,9 @@ describe("analytics GA4 without pre-consent collection", () => {
     tracker.setAllowed(true);
     tracker.page("https://www.smarterlogicweb.com/?foo=bar");
     tracker.page("https://www.smarterlogicweb.com/contact");
-    expect(document.querySelectorAll("#slw-ga4")).toHaveLength(1);
-    expect(script()?.src).toBe("https://www.googletagmanager.com/gtag/js?id=" + id);
-    expect(events().map(row => row[2].page_location)).toEqual([
+    expect(document.querySelectorAll("#slw-gtm")).toHaveLength(1);
+    expect(script()?.src).toBe("https://www.googletagmanager.com/gtm.js?id=" + id);
+    expect(events().map(row => row.slw_page_location)).toEqual([
       "https://www.smarterlogicweb.com/", "https://www.smarterlogicweb.com/contact",
     ]);
   });
@@ -55,18 +55,18 @@ describe("analytics GA4 without pre-consent collection", () => {
     tracker.contact("https://wa.me/12345?text=privé", "https://example.test/contact?name=Alice");
     tracker.contact("mailto:test@example.test?subject=secret", "https://example.test/contact");
     tracker.contact("https://wa.me.example.test/12345", "https://example.test/contact");
-    expect(events().map(row => row[2].contact_method)).toEqual(["whatsapp", "email"]);
+    expect(events().map(row => row.slw_contact_method)).toEqual(["whatsapp", "email"]);
     expect(JSON.stringify(events())).not.toMatch(/12345|privé|Alice|secret|mailto:/);
     saveAudienceChoice(false);
     tracker.setAllowed(false);
     tracker.page("https://example.test/after");
     tracker.contact("https://wa.me/12345", "https://example.test/contact");
-    expect(Reflect.get(window, "ga-disable-" + id)).toBe(true);
+    expect(getAudienceChoice()).toBe(false);
     expect(events()).toHaveLength(2);
   });
 
   it("does not allow generic application tracking to send arbitrary GA4 payloads", () => {
-    vi.stubEnv("NEXT_PUBLIC_ANALYTICS_PROVIDER", "ga");
+    vi.stubEnv("NEXT_PUBLIC_ANALYTICS_PROVIDER", "gtm");
     try {
       saveAudienceChoice(true);
       createAudienceTracker(id).setAllowed(true);

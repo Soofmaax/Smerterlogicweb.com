@@ -1,0 +1,70 @@
+"""Recette sans transmission : Chrome intercepte et simule le script GTM."""
+from os import getenv
+from playwright.sync_api import sync_playwright, expect
+
+BASE=getenv("SLW_TEST_URL", "http://127.0.0.1:3117")
+
+def run(browser, width, english):
+    context=browser.new_context(viewport={"width":width,"height":850}, is_mobile=width<600, has_touch=width<600)
+    hits=[]
+    def intercept(route):
+        hits.append(route.request.url)
+        route.fulfill(content_type="text/javascript", body="") if "/gtm.js?" in route.request.url else route.abort()
+    context.route("https://www.googletagmanager.com/**", intercept)
+    context.route("https://*.google-analytics.com/**", intercept)
+    context.route("https://analytics.google.com/**", intercept)
+    page=context.new_page()
+    home="/en" if english else "/"
+    contact="/en/contact" if english else "/contact"
+    accept="Accept" if english else "Accepter"
+    refuse="Decline" if english else "Refuser"
+    page.goto(BASE+home+"?email=private%40example.test#private")
+    expect(page.get_by_role("button",name=accept,exact=True)).to_be_visible(timeout=25000)
+    assert not hits and not page.locator("#slw-gtm").count()
+    page.get_by_role("button",name=refuse,exact=True).click()
+    page.goto(BASE+contact+"?email=private%40example.test#private")
+    manage=page.get_by_role("button",name="Manage cookies" if english else "Gérer les cookies")
+    expect(manage).to_be_visible()
+    assert not hits and not page.locator("#slw-gtm").count()
+    manage.click()
+    page.get_by_role("button",name=accept,exact=True).click()
+    expect(page.locator("#slw-gtm")).to_have_count(1)
+    page.wait_for_function("document.querySelector('#slw-gtm') !== null")
+    events=lambda:page.evaluate("(window.dataLayer || []).filter(r => typeof r.event === 'string')")
+    assert [r["event"] for r in events()]==["gtm.js","slw_page_view"],events()
+    assert events()[-1]["slw_page_location"]==BASE+contact,events()
+    # Prevent any external navigation, but leave the page's document capture listener intact.
+    page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a[href^=\"https://wa.me\"], a[href^=\"mailto:\"]')) e.preventDefault(); });")
+    wa=page.locator('a[href^="https://wa.me"]:visible').first
+    expect(wa).to_be_visible()
+    wa.click(button="right")
+    assert len([r for r in events() if r["event"]=="slw_contact_click"])==0
+    wa.click()
+    assert events()[-1]["slw_contact_method"]=="whatsapp"
+    email=page.locator('a[href^="mailto:"]:visible').first
+    expect(email).to_be_visible()
+    email.press("Enter")
+    assert events()[-1]["slw_contact_method"]=="email"
+    assert len([r for r in events() if r["event"]=="slw_contact_click"])==2
+    assert all(not set(r)-{"event","gtm.start","slw_page_location","slw_page_referrer","slw_contact_method"} for r in events())
+    assert "private" not in str(events()) and "mailto:" not in str(events()) and "wa.me" not in str(events())
+    if not english:
+        # A regular Next Link must report exactly one new page view in the same document.
+        page.locator('footer a[href="/services"]:visible').first.click()
+        page.wait_for_url(BASE+"/services")
+        page.wait_for_function("window.dataLayer.filter(r=>r.event==='slw_page_view').length === 2")
+        assert events()[-1]["slw_page_location"]==BASE+"/services"
+    page.evaluate("document.cookie='_ga=demo; Path=/';document.cookie='_ga_LOCALTEST=demo; Path=/';")
+    page.get_by_role("button",name="Manage cookies" if english else "Gérer les cookies").click()
+    with page.expect_navigation():
+        page.get_by_role("button",name=refuse,exact=True).click()
+    expect(page.locator("#slw-gtm")).to_have_count(0)
+    assert not [c for c in context.cookies() if c["name"].startswith("_ga")]
+    assert len(hits)==1 and "gtm.js?id=GTM-LOCALTEST" in hits[0],hits
+    context.close()
+    print(f"PASS {width}px {('EN' if english else 'FR')}: absence/refus, accord, clics, absence d’URL brute, retrait")
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=getenv("CHROMIUM_BIN","/usr/bin/chromium"),args=["--no-sandbox"])
+    for width, english in [(390,False),(1440,False),(390,True),(1440,True)]:
+        run(browser,width,english)

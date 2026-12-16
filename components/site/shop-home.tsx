@@ -1,3 +1,4 @@
+import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
 import { MessageSquare, Palette, Code, Rocket } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -108,6 +109,7 @@ export function ShopHome({ en }: { en: boolean }) {
                   {title}
                 </Link>
               </h3>
+              {id === "accompagnement" && <MaintenanceOfferPrice en={en} />}
               <p className="mt-3">{body}</p>
             </div>
           ))}

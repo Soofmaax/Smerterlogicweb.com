@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { audienceEnabled } from "@/components/site/audience-measurement";
-import { CONSENT_EVENT } from "@/lib/slw-ga4";
+import { CONSENT_EVENT } from "@/lib/audience";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
