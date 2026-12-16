@@ -20,7 +20,9 @@ Le site ne charge GTM que sur le domaine canonique (ou en test local explicite).
   `slw_analytics_init` qui fournit les variables nettoyées avant initialisation.
   Définir `send_page_view`, `allow_google_signals` et
   `allow_ad_personalization_signals` à `{{slw_disabled}}`, une variable de
-  couche de données booléenne valant `false` (pas la chaîne « false »).
+  couche de données booléenne valant `false` (pas la chaîne « false »). Le code
+  met aussi ces valeurs dans le réglage Google global avant tout chargement :
+  le test réseau réel a montré que la configuration du conteneur seule ne suffit pas.
   Ajouter `page_location={{slw_page_location}}`,
   `page_referrer={{slw_page_referrer}}`. Exiger `analytics_storage`
   et vérifier que les modes publicité restent refusés. Les champs d’URL nettoyés

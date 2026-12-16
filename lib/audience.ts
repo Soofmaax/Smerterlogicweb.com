@@ -92,6 +92,11 @@ export function createAudienceTracker(id: string) {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    queueConsent("set", {
+      send_page_view: false, page_location: analyticsLocation(location.href),
+      page_referrer: safeReferrer(), allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
     w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     w.dataLayer.push({
       event: "slw_analytics_init", slw_disabled: false,
