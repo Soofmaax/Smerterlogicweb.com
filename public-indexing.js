@@ -35,22 +35,10 @@ export function getIndexingRoute(request, env) {
   return publicPages.has(url.pathname) ? "public-page" : null;
 }
 
-export function enableIndexingOnPublicResponse(request, response, createRewriter = () => new HTMLRewriter()) {
+export function enableIndexingOnPublicResponse(response) {
   if (response.status !== 200 || !response.headers.get("content-type")?.startsWith("text/html")) return response;
   const headers = new Headers(response.headers);
   headers.delete("X-Robots-Tag");
   headers.set("Cache-Control", "no-store");
-  headers.delete("content-length");
-  headers.delete("etag");
-  const page = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
-  if (request.method === "HEAD") return page;
-
-  const removePreviewDirective = {
-    element(element) {
-      // Remove only the inherited preview directive, not page-specific or crawler-specific restrictions.
-      const content = element.getAttribute("content")?.toLowerCase().split(",").map(value => value.trim()).sort().join(",");
-      if (content === "nofollow,noindex") element.remove();
-    },
-  };
-  return createRewriter().on('meta[name="robots"]', removePreviewDirective).transform(page);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }

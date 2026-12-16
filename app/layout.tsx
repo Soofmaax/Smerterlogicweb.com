@@ -36,7 +36,7 @@ const dmSans = localFont({
   variable: "--font-dm-sans",
 });
 
-export const metadata: Metadata = {
+const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Sites vitrines statiques pour TPE & professions libérales — smarterlogicweb.com",
@@ -87,11 +87,15 @@ export const metadata: Metadata = {
   verification: {
     google: "icboO_CSLrw9wrG8c_4iRbw6jy6W1WItmeJOM-e3npg",
   },
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const publicPage = (await headers()).get("x-slw-public-page") === "1";
+  return {
+    ...siteMetadata,
+    robots: publicPage ? null : { index: false, follow: false },
+  };
+}
 
 const jsonLdOrg = {
   "@context": "https://schema.org",
