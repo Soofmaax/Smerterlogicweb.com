@@ -5,6 +5,8 @@ import { BookingButton } from "@/components/site/booking-modal";
 import { Reveal } from "@/components/site/reveal";
 
 import { Button } from "@/components/ui/button";
+import { ParisShowcase, parisShowcaseMetadata } from "@/components/site/paris-showcase";
+import { parisShowcase } from "@/config/paris-showcase";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SITE_URL, absoluteUrl, COMPANY_NAME, PHONE_NUMBER_PUBLIC } from "@/config/site";
 
@@ -18,6 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params: routeParams }: Params) {
   const params = await routeParams;
+  if (params.ville === parisShowcase.slug) return parisShowcaseMetadata;
   const city = getLocalCityBySlug(params.ville);
   if (!city) {
     return {
@@ -443,6 +446,7 @@ const faqForCity = (cityName: string, firstSector: string | undefined) => {
 
 export default async function CityServicePage({ params: routeParams }: Params) {
   const params = await routeParams;
+  if (params.ville === parisShowcase.slug) return <ParisShowcase />;
   const city = getLocalCityBySlug(params.ville);
   if (!city) notFound();
 
