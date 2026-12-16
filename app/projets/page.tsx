@@ -2,8 +2,11 @@ import { ProjectCards } from "@/components/site/project-cards";
 
 export const metadata = {
   title: "Réalisations",
-  description: "BMS Ventousage et MB Fret Services, Café de Papà.",
-  alternates: { canonical: "/projets" },
+  description: "Études de cas et réalisations Smarter Logic Web : site vitrine pour BMS Ventousage et boutique WooCommerce pour Café de Papà.",
+  alternates: {
+    canonical: "/projets",
+    languages: { "fr-FR": "/projets", "en-US": "/en/projects" },
+  },
 };
 
 export default function Page() {

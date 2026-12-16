@@ -1,3 +1,4 @@
+import { blogPath, caseKeys, casePath } from "@/config/blog-cases";
 import { describe, expect, it, vi } from "vitest";
 import { getIndexingRoute, enableIndexingOnPublicResponse } from "../public-indexing.js";
 
@@ -15,13 +16,21 @@ describe("Public indexing rollout", () => {
 
   it("makes only the agreed public pages and sitemap eligible", async () => {
     expect(getIndexingRoute(get("/services"), on)).toBe("public-page");
-    for (const path of ["/merci", "/api/contact", "/carte-contact", "/studio", "/blog/unreviewed", "/unknown"]) {
+    for (const path of ["/merci", "/api/contact", "/carte-contact", "/studio", "/blog/unreviewed", "/blog/archives", "/en/blog/archives", "/blog/cout-site-vitrine-2025", "/unknown"]) {
       expect(getIndexingRoute(get(path), on)).toBeNull();
     }
     const sitemap = getIndexingRoute(get("/sitemap.xml"), on);
     expect(sitemap).toBeInstanceOf(Response);
     const xml = await (sitemap as Response).text();
-    expect(xml.match(/<loc>/g)).toHaveLength(12);
+    expect(xml.match(/<loc>/g)).toHaveLength(18);
+    for (const locale of ["fr", "en"] as const) {
+      for (const path of [blogPath(locale), ...caseKeys.map(key => casePath(key, locale))]) {
+        expect(getIndexingRoute(get(path), on)).toBe("public-page");
+        expect(xml).toContain(`<loc>${canonical}${path}</loc>`);
+        expect(getIndexingRoute(get(path, "https://slw-test.workers.dev"), on)).toBeNull();
+      }
+    }
+    expect(xml).not.toContain("/archives");
     expect(xml).not.toContain("/merci");
     const robots = getIndexingRoute(get("/robots.txt"), on);
     expect(await (robots as Response).text()).toContain(`Sitemap: ${canonical}/sitemap.xml`);
