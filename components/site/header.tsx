@@ -13,8 +13,6 @@ export function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const links = [
-    ["/services", "Services"],
-    [en ? "/projects" : "/projets", en ? "Projects" : "Réalisations"],
     [en ? "/about" : "/a-propos", en ? "About" : "À propos"],
     [en ? "/nonprofit-commitment" : "/engagement-associatif", en ? "Nonprofits" : "Associations"],
     ["/blog", "Blog"],
@@ -40,10 +38,77 @@ export function Header() {
         aria-label={en ? "Main navigation" : "Navigation principale"}
         className={mobile ? "grid gap-1" : "hidden items-center gap-5 lg:flex"}
       >
+        {[
+          {
+            label: en ? "Projects" : "Projets",
+            items: [
+              [
+                prefix + (en ? "/projects" : "/projets"),
+                en ? "All projects" : "Toutes les réalisations",
+              ],
+              [prefix + (en ? "/projects" : "/projets") + "#bms", "BMS Ventousage"],
+              [prefix + (en ? "/projects" : "/projets") + "#cafe", "Café de Papà"],
+            ],
+          },
+          {
+            label: "Services",
+            items: [
+              [prefix + "/services", en ? "All services" : "Tous les services"],
+              [prefix + "/services#vitrine", en ? "Business website" : "Site vitrine"],
+              [prefix + "/services#refonte", en ? "Redesign" : "Refonte"],
+              [prefix + "/services#accompagnement", en ? "Ongoing support" : "Accompagnement"],
+            ],
+          },
+        ].map(({ label, items }) => (
+          <details
+            key={label}
+            name={mobile ? "mobile-nav" : "desktop-nav"}
+            className="relative"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && event.currentTarget.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                event.currentTarget.open = false;
+            }}
+          >
+            <summary className="cursor-pointer rounded-md py-2">{label}</summary>
+            <div
+              className={
+                mobile
+                  ? "grid pl-3"
+                  : "absolute left-0 z-10 grid w-52 rounded-xl border bg-background p-2 shadow-lg"
+              }
+            >
+              {items.map(([href, text]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="rounded-md px-3 py-2 text-sm hover:bg-accent"
+                  onClick={(event) => {
+                    event.currentTarget.closest("details")?.removeAttribute("open");
+                    close();
+                  }}
+                >
+                  {text}
+                </Link>
+              ))}
+            </div>
+          </details>
+        ))}
         {links.map(([href, label]) => (
           <Link
             key={href}
-            className="rounded-md py-2 hover:text-primary"
+            className={
+              href === "/contact"
+                ? "rounded-full bg-foreground px-4 py-2 text-background"
+                : "rounded-md py-2 hover:text-primary"
+            }
             aria-current={path === prefix + href ? "page" : undefined}
             href={prefix + href}
             onClick={close}
@@ -64,10 +129,11 @@ export function Header() {
   }
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-6 py-3">
         <Link className="flex items-center gap-2 font-heading font-semibold" href={prefix || "/"}>
-          <img src="/logo-noir.png" width="32" height="32" alt="" />
-          Smarter Logic Web
+          <img src="/logo-noir.png" width="80" height="80" alt="" className="block dark:hidden" />
+          <img src="/logo-blanc.png" width="80" height="80" alt="" className="hidden dark:block" />
+          <span className="sr-only">{en ? "Home" : "Accueil"} — Smarter Logic Web</span>
         </Link>
         {navigation(false)}
         <button

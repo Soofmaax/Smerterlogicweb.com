@@ -1,7 +1,7 @@
 export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean }) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <article className="card-elevated rounded-[28px] border bg-card p-6">
+      <article id="bms" className="scroll-mt-32 card-elevated rounded-[28px] border bg-card p-6">
         <h3 className="font-heading text-2xl">BMS Ventousage</h3>
         <p className="my-4">
           {en
@@ -12,7 +12,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
           {en ? "Visit the BMS website" : "Visiter le site de BMS"}
         </a>
       </article>
-      <article className="card-elevated rounded-[28px] border bg-card p-6">
+      <article id="cafe" className="scroll-mt-32 card-elevated rounded-[28px] border bg-card p-6">
         <h3 className="font-heading text-2xl">Café de Papà</h3>
         <p className="my-4">
           {en
