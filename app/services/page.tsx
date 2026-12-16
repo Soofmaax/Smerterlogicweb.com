@@ -1,24 +1,13 @@
-import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { ServicesOffers } from "@/components/site/services-offers";
-import { ServicesCompare } from "@/components/site/services-compare";
-import { ServicesExtras } from "@/components/site/services-extras";
-import { ServicesTimelineSimple } from "@/components/site/services-timeline-simple";
-import { FAQServices } from "@/components/site/faq-services";
-import { GoogleReviews, GoogleReviewsBadge } from "@/components/site/google-reviews";
-import { StickyMobileCTA } from "@/components/site/sticky-mobile-cta";
-import { BookingButton } from "@/components/site/booking-modal";
-import { Guarantee } from "@/components/site/guarantee";
-import { FinalCTA } from "@/components/site/final-cta";
-import { Particles } from "@/components/site/particles";
-import { RightDotsNav } from "@/components/site/right-dots-nav";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
+import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX, serviceUpdateCopy as copy } from "@/config/service-update";
 import { SITE_URL, CONTACT_EMAIL, BRAND_NAME, COMPANY_NAME } from "@/config/site";
 
-const servicesTitle = "Mise à jour de site web pour commerces";
-const servicesDescription = "Actualisez les horaires, infos et photos sur votre site et votre fiche Google. Prestation ponctuelle à 99 € HT. Création et refonte sur devis.";
+const servicesTitle = copy.title;
+const servicesDescription = `Actualisez les horaires, infos et photos sur votre site et votre fiche Google. Prestation ponctuelle à ${MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} € HT. Création et refonte sur devis.`;
 
 export const metadata = {
   title: servicesTitle,
@@ -53,196 +42,95 @@ const serviceSchema = {
   },
 };
 
+
+const requestLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de mise à jour du site et de la fiche Google")}&body=${encodeURIComponent("Bonjour,\n\nJe souhaite mettre à jour :\nLien de mon site :\nLien de ma fiche Google :\nModifications souhaitées :\n\nMerci.")}`;
+
 export default function ServicesPage() {
   return (
-    <div className="relative mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
-      {/* JSON-LD Service schema for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      {/* Hero background accents */}
+    <div className="relative mx-auto w-full max-w-6xl px-6 py-10 md:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="hero-gradient-animated absolute inset-0 rounded-[28px] opacity-60" />
       </div>
+      <Breadcrumbs items={[{ label: "Accueil", href: "/" }, { label: "Services" }]} />
 
-      {/* Right-hand dots navigation for quick section jumps */}
-      <RightDotsNav
-        sections={[
-          { id: "offres", label: "Offres" },
-          { id: "comparatif", label: "Comparatif" },
-          { id: "avis", label: "Avis" },
-          { id: "processus", label: "Processus" },
-          { id: "faq", label: "FAQ" },
-          { id: "zones", label: "Zones" },
-        ]}
-        offset={80}
-      />
+      <section id="offres" className="mt-8 scroll-mt-24">
+        <div id="accompagnement" className="mx-auto max-w-3xl scroll-mt-24 text-center">
+          <Badge variant="secondary" className="px-3 py-1">Mise à jour ponctuelle</Badge>
+          <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">{copy.title}</h1>
+          <p className="mt-4 leading-relaxed text-foreground/80">{copy.intro}</p>
+          <div className="mt-4"><MaintenanceOfferPrice /></div>
+          <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
+            {copy.disclosure}{" "}
+            <a href={copy.disclosureHref} className="text-primary underline underline-offset-4">Conseils de Google sur le recours à un prestataire</a>
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild size="lg" className="h-auto min-h-11 rounded-full whitespace-normal text-center">
+              <a href={requestLink}>{copy.action}</a>
+            </Button>
+            <Link href="/contact" className="text-sm text-primary underline underline-offset-4">Autres moyens de contact</Link>
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">{copy.toSend}</p>
+        </div>
 
-      {/* Hero */}
-      <section className="mx-auto max-w-3xl text-center">
-        <Badge variant="secondary" className="px-3 py-1">
-          Services
-        </Badge>
-        <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-5xl">
-          Mise à jour de site web pour commerces
-        </h1>
-        <p className="mt-4 text-foreground/80">
-          Gardez vos horaires, informations et photos à jour sur votre site et sur Google. Pour créer ou refaire votre site, demandez un devis séparé.
-        </p>
-        <Button asChild className="mt-5">
-          <Link href="#accompagnement">Voir l’offre à 99 € HT</Link>
-        </Button>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:mt-14 md:grid-cols-2">
+          <section aria-labelledby="inclus" className="rounded-[28px] border bg-card p-6">
+            <h2 id="inclus" className="font-heading text-2xl font-semibold">Ce qui est inclus</h2>
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-foreground/80">
+              {copy.included.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="example" className="rounded-[28px] border bg-card p-6">
+            <p className="text-sm font-medium text-muted-foreground">Exemple</p>
+            <h2 id="example" className="mt-2 font-heading text-2xl font-semibold">{copy.exampleTitle}</h2>
+            <p className="mt-4 leading-relaxed text-foreground/80">{copy.example}</p>
+          </section>
+        </div>
       </section>
 
-      {/* Visible breadcrumbs */}
-      <Breadcrumbs
-        className="mt-2"
-        items={[{ label: "Accueil", href: "/" }, { label: "Services" }]}
-      />
+      <section id="processus" aria-labelledby="process-title" className="mx-auto mt-12 max-w-5xl scroll-mt-24">
+        <h2 id="process-title" className="font-heading text-2xl font-semibold">Comment ça se passe</h2>
+        <ol className="mt-4 list-decimal space-y-3 pl-6 leading-relaxed text-foreground/80">
+          {copy.process.map(item => <li key={item}>{item}</li>)}
+        </ol>
+      </section>
 
-      {/* Offres principales */}
-      <section id="offres" className="scroll-mt-24">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            [
-              "vitrine",
-              "Création de site vitrine",
-              "Sur devis pour présenter vos services, horaires et coordonnées.",
-            ],
-            [
-              "refonte",
-              "Refonte du site",
-              "Sur devis pour revoir la navigation et adapter les pages aux usages mobiles.",
-            ],
-            [
-              "accompagnement",
-              "Mise à jour de site et fiche Google",
-              "Une page existante et une fiche Google : horaires, infos et photos à partir de vos éléments. Hors création et refonte.",
-            ],
-          ].map(([id, title, text]) => (
-            <article key={id} id={id} className="scroll-mt-28 rounded-2xl border bg-card p-5">
-              <h2 className="font-heading text-xl">{title}</h2>
-              {id === "accompagnement" && <MaintenanceOfferPrice />}
-              <p>{text}</p>
-              {id === "accompagnement" && (
-                <Button asChild className="mt-4" variant="outline">
-                  <Link href="/contact">Parler de ma mise à jour</Link>
-                </Button>
+      <section id="comparatif" aria-labelledby="quote-title" className="mx-auto mt-12 max-w-5xl scroll-mt-24">
+        <h2 id="quote-title" className="font-heading text-2xl font-semibold">Ce qui passe sur devis</h2>
+        <p className="mt-3 text-foreground/80">Plusieurs pages à modifier, une nouvelle fiche Google ou un projet plus complet ? Le périmètre et le prix sont définis séparément.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {copy.quotes.map(project => (
+            <article id={project.id} key={project.id} className="scroll-mt-24 rounded-[28px] border bg-card p-5">
+              <h3 className="font-heading text-xl font-semibold">{project.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/80">{project.text}</p>
+              {project.link && (
+                <Link href={project.link} prefetch={false} className="mt-3 inline-block text-sm text-primary underline underline-offset-4">{project.label}</Link>
               )}
             </article>
           ))}
         </div>
+        <Link href="/contact" className="mt-4 inline-block text-primary underline underline-offset-4">Parler d’un projet sur devis</Link>
       </section>
 
-      {/* Comparatif visuel */}
-      <section id="comparatif" className="mt-10 scroll-mt-24">
-        <p>
-          La mise à jour porte sur les éléments existants. Un projet de création ou de refonte fait
-          l’objet d’un devis distinct.
-        </p>
-      </section>
-
-      {/* Avis Google */}
-      <section id="avis" className="mt-10 scroll-mt-24">
-        <GoogleReviews title="Ils en parlent" />
-      </section>
-
-      {/* Processus de collaboration */}
-      <section id="processus" className="mt-10 scroll-mt-24">
-        <ServicesTimelineSimple />
-      </section>
-
-      {/* Garantie de résultat */}
-      <div className="mt-10">
-        <Guarantee />
-      </div>
-
-      {/* FAQ spécifique services */}
-      <section id="faq" className="mt-6 scroll-mt-24">
-        <FAQServices />
-      </section>
-
-      {/* Zones desservies (silo national) */}
-      <section id="zones" className="mx-auto mt-6 w-full max-w-5xl px-0 py-8 scroll-mt-24">
-        <div className="rounded-[28px] card-elevated border bg-card p-6 text-center">
-          <h2 className="font-heading text-2xl font-semibold">Zones d’intervention (France)</h2>
-          <p className="mt-2 text-foreground/80">
-            Nous intervenons partout en France. Consultez la liste des villes et secteurs couverts.
-          </p>
-          <div className="mt-5">
-            <Button asChild className="rounded-full" variant="secondary">
-              <Link href="/villes-intervention">Voir toutes nos villes d’intervention</Link>
-            </Button>
-          </div>
+      <section id="faq" aria-labelledby="faq-title" className="mx-auto mt-12 max-w-5xl scroll-mt-24">
+        <h2 id="faq-title" className="font-heading text-2xl font-semibold">Questions fréquentes</h2>
+        <div className="mt-4 space-y-3">
+          {copy.faq.map(({ q, a }) => (
+            <details key={q} className="rounded-2xl border bg-card px-5 py-4">
+              <summary className="cursor-pointer font-medium">{q}</summary>
+              <p className="mt-3 text-foreground/80">{a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* CTA final */}
-      <section className="mx-auto mt-2 w-full max-w-5xl px-0 py-12">
-        <div className="rounded-[28px] card-elevated border bg-card p-6 text-center">
-          <h2 className="font-heading text-2xl font-semibold">
-            Pas sûr de la formule adaptée&nbsp;?
-          </h2>
-          <p className="mt-2 text-foreground/80">
-            Envoyez-moi l’adresse de votre site, je vous aide à y voir plus clair.
-          </p>
-          <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <BookingButton className="rounded-full" size="lg" label="Parler de mon projet" />
-            <Button asChild className="rounded-full" variant="secondary">
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Prendre%20rendez-vous%20t%C3%A9l%C3%A9phonique`}
-              >
-                Prendre rendez-vous téléphonique
-              </a>
-            </Button>
-          </div>
-          {/* Badge note Google près du CTA */}
-          <div className="mt-4 flex items-center justify-center">
-            <GoogleReviewsBadge />
-          </div>
-        </div>
+      <section id="zones" className="mx-auto mt-12 max-w-5xl scroll-mt-24 border-t pt-6">
+        <h2 className="font-heading text-2xl font-semibold">Intervention à distance, partout en France</h2>
+        <p className="mt-2 text-sm text-foreground/80">Pour décider quoi mettre à jour en premier, vous pouvez aussi lire le guide.</p>
+        <Link href="/blog/fiche-google-ou-site-web-commerce" prefetch={false} className="mt-2 inline-block text-primary underline underline-offset-4">
+          Fiche Google ou site web pour votre commerce ?
+        </Link>
       </section>
-
-      {/* Final CTA (global) */}
-      <FinalCTA />
-
-      {/* Quick links — bottom of page */}
-      <section className="mx-auto w-full max-w-3xl px-6 py-8">
-        <div className="rounded-[28px] card-elevated border bg-card p-6 text-center">
-          <h3 className="font-heading text-xl font-semibold">Pour approfondir</h3>
-          <p className="mt-2 text-sm text-foreground/80">
-            Maintenance, coûts et garanties — liens rapides :
-          </p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
-            <Link href="/blog/cout-maintenance-site-web" className="text-primary hover:underline">
-              Coût de la maintenance
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link
-              href="/blog/contenu-forfait-maintenance-site-web"
-              className="text-primary hover:underline"
-            >
-              Contenu d’un forfait
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link href="/blog/frais-caches-site-internet" className="text-primary hover:underline">
-              Frais cachés après la livraison
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link href="/creation-site-internet/paris" className="text-primary hover:underline">
-              Création de site internet à Paris
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link href="/contact" className="text-primary hover:underline">
-              Demander un devis
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Sticky CTA mobile */}
-      <StickyMobileCTA />
     </div>
   );
 }
