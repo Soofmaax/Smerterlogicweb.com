@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { blogPath, caseKeys, casePath, getCase, type CaseKey, type CaseLanguage } from "@/config/blog-cases";
+import { localBusinessGuide } from "@/config/blog-guides";
 import { absoluteUrl } from "@/config/site";
 
 const text = {
@@ -79,6 +80,19 @@ export function BlogCaseStudies({ language }: { language: CaseLanguage }) {
         </ul>
         <Link className="mt-5 inline-block text-primary underline" href={ui.projectsHref}>{ui.projects}</Link>
       </section>
+      {language === "fr" && (
+        <section className="mt-10 border-t pt-6" aria-labelledby="practical-guides">
+          <h2 id="practical-guides" className="font-heading text-xl font-semibold">Conseils pratiques</h2>
+          <div className="mt-4 rounded-[28px] border bg-card p-6">
+            <h3 className="font-heading text-xl font-semibold">
+              <Link className="text-primary underline underline-offset-4" href={localBusinessGuide.path} prefetch={false}>
+                {localBusinessGuide.title}
+              </Link>
+            </h3>
+            <p className="mt-3 text-foreground/80">{localBusinessGuide.description}</p>
+          </div>
+        </section>
+      )}
       {language === "fr" && (
         <section className="mt-10 border-t pt-6" aria-labelledby="older-posts">
           <h2 id="older-posts" className="font-heading text-xl font-semibold">{ui.archive}</h2>
