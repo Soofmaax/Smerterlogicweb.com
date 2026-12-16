@@ -110,7 +110,7 @@ export default function NonprofitCommitmentPage() {
         <Guarantee />
       </div>
 
-      <FinalCTA />
+      <FinalCTA language="en" />
     </div>
   );
 }

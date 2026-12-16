@@ -73,7 +73,7 @@ export default function AboutPage() {
         <Guarantee />
       </div>
 
-      <FinalCTA />
+      <FinalCTA language="en" />
     </section>
   );
 }

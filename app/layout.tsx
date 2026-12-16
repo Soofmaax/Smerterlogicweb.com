@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
+import { DocumentLanguage } from "@/components/site/document-language";
+import { siteLanguage } from "@/lib/site-language";
 import { Header } from "@/components/site/header";
 import { AudienceMeasurement } from "@/components/site/audience-measurement";
 import { Footer } from "@/components/site/footer";
@@ -180,7 +182,7 @@ export default async function RootLayout({
       // ignore invalid URL values
     }
   }
-  const htmlLang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "fr";
+  const htmlLang = siteLanguage(pathname);
 
   return (
     <html lang={htmlLang}>
@@ -198,6 +200,7 @@ export default async function RootLayout({
           Passer au contenu
         </a>
         <div className="flex min-h-screen flex-col">
+          <DocumentLanguage />
           <Header />
           <main id="content" className="flex-1 snap-y">{children}</main>
           <Footer />
@@ -206,7 +209,7 @@ export default async function RootLayout({
         {/* Right-hand friendly floating actions removed on request (mobile clutter) */}
 
         {/* Easter Eggs (fun, non-intrusive) */}
-        <AudienceMeasurement english={htmlLang === "en"} />
+        <AudienceMeasurement />
       </body>
     </html>
   );

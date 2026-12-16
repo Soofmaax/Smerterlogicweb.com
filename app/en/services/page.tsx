@@ -118,7 +118,7 @@ export default function ServicesPage() {
           <GoogleReviewsBadge />
         </div>
       </div>
-      <FinalCTA />
+      <FinalCTA language="en" />
       <QuickLinksEN />
     </section>
   );

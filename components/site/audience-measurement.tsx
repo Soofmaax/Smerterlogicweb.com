@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { siteLanguage } from "@/lib/site-language";
 import Link from "next/link";
 import {
   CONSENT_EVENT, createAudienceTracker, getAudienceChoice, isContainerId,
@@ -11,11 +12,11 @@ const id = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const audienceEnabled = process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === "gtm" &&
   isContainerId(id);
 
-function ActiveMeasurement({ english }: { english: boolean }) {
+function ActiveMeasurement() {
   const [visible, setVisible] = useState(false);
   const tracker = useRef<ReturnType<typeof createAudienceTracker> | null>(null);
   const pathname = usePathname();
-  const labels = english ? {
+  const labels = siteLanguage(pathname) === "en" ? {
     title: "Audience measurement", message: "We only load Google Analytics with your permission. You can change your choice in the footer.",
     accept: "Accept", refuse: "Decline", policy: "Privacy policy", path: "/en/privacy-policy",
   } : {
@@ -72,6 +73,6 @@ function ActiveMeasurement({ english }: { english: boolean }) {
   );
 }
 
-export function AudienceMeasurement({ english }: { english: boolean }) {
-  return audienceEnabled ? <ActiveMeasurement english={english} /> : null;
+export function AudienceMeasurement() {
+  return audienceEnabled ? <ActiveMeasurement /> : null;
 }
