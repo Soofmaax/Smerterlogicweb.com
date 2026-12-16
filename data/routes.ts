@@ -34,6 +34,7 @@ export const availablePathsEN = new Set<string>([
   "privacy-policy",
   "security",
   "terms-of-sale",
+  "association-application",
   "faq",
   "thank-you",
 ]);
@@ -54,14 +55,30 @@ export const frToEnSlugMap: Record<string, string> = {
   "blog": "blog",
   "cgv": "terms-of-sale",
   "faq": "faq",
+  "candidature-association": "association-application",
 };
 
 export const enToFrSlugMap: Record<string, string> = Object.fromEntries(
   Object.entries(frToEnSlugMap).map(([fr, en]) => [en, fr]),
 );
 
+// A translated article may use a different slug, or not have a translation.
+const translatedBlogPaths = new Map([
+  ["/blog/bms-ventousage-site-vitrine", "/en/blog/bms-ventousage-service-website"],
+  ["/blog/cafe-de-papa-boutique-woocommerce", "/en/blog/cafe-de-papa-woocommerce-store"],
+]);
+const frenchOnlyBlogPaths = new Set([
+  "/blog/archives",
+  "/blog/charlotte-fleury-site-vitrine",
+  "/blog/fiche-google-ou-site-web-commerce",
+]);
+const reverseBlogPaths = new Map(
+  [...translatedBlogPaths].map(([fr, en]) => [en, fr]),
+);
+
 /**
- * Compute the counterpart path when switching locales, preserving sub-paths.
+ * Compute the counterpart path when switching locales, preserving sub-paths
+ * unless the translated article uses a different path.
  *
  * Examples:
  *  - "/blog"       -> "/en/blog"
@@ -70,12 +87,18 @@ export const enToFrSlugMap: Record<string, string> = Object.fromEntries(
  *  - "/en/about/x" -> "/a-propos/x"
  */
 export function switchLocalePath(path: string): string {
-  const p = path.startsWith("/en") ? path.slice(3) || "/" : path;
+  const normalized = path === "/" ? path : path.replace(/\/+$/, "");
+  const exact = translatedBlogPaths.get(normalized) ?? reverseBlogPaths.get(normalized);
+  if (exact) return exact;
+  if (frenchOnlyBlogPaths.has(normalized)) return "/en/blog";
+
+  const isEnglish = normalized === "/en" || normalized.startsWith("/en/");
+  const p = isEnglish ? normalized.slice(3) || "/" : normalized;
   const parts = p.split("/").filter(Boolean);
   const first = parts[0] || "";
   const rest = parts.slice(1).join("/");
 
-  if (path.startsWith("/en")) {
+  if (isEnglish) {
     // EN -> FR
     const mapped = enToFrSlugMap[first] ?? first;
     const base = mapped ? `/${mapped}` : "/";
