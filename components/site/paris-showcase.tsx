@@ -8,6 +8,9 @@ import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX } from "@/config/service-update";
 import { parisShowcase as copy } from "@/config/paris-showcase";
 
 export const parisShowcaseMetadata: Metadata = {
+  // Suppress the inherited directive in Next HTML and client navigation data.
+  // The Worker keeps the noindex HTTP header outside the public indexing rollout.
+  robots: null,
   title: copy.title,
   description: copy.description,
   alternates: { canonical: copy.path },
