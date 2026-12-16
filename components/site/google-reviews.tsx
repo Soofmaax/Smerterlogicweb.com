@@ -168,23 +168,62 @@ export function GoogleReviews({ max = 6, title = "Ce Que Disent Mes Clients" }: 
   );
 }
 
-export function GoogleReviewsBadge({ className }: { className?: string }) {
+export function GoogleReviewsBadge({
+  className,
+  english = false,
+}: {
+  className?: string;
+  english?: boolean;
+}) {
   const { data } = useGoogleReviews();
-  if (!data) return null;
+  if (
+    !data ||
+    !(data.rating > 0 && data.rating <= 5 && data.total > 0) ||
+    !data.placeId ||
+    !data.mapsUrl?.startsWith("https://")
+  ) return null;
+
   return (
     <Link
-      href={data.mapsUrl || "#"}
+      href={data.mapsUrl}
       target="_blank"
       rel="noreferrer"
-      aria-label="Voir les avis Google"
+      aria-label={english ? "Read Google reviews" : "Voir les avis Google"}
       className={cn("inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs text-foreground transition hover:bg-accent", className)}
     >
       <span className="inline-flex items-center gap-1">
         <Stars rating={data.rating || 0} />
         <span className="font-semibold">{data.rating?.toFixed(1)}</span>
       </span>
-      <span className="text-muted-foreground">({data.total} avis)</span>
+      <span className="text-muted-foreground">({data.total} {english ? "reviews" : "avis"})</span>
       <CheckCircle2 className="h-3.5 w-3.5 text-foreground" />
     </Link>
+  );
+}
+/** Do not request below-the-fold reviews until the footer approaches the viewport. */
+export function DeferredGoogleReviewsBadge({ english = false }: { english?: boolean }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    const marker = ref.current;
+    if (!marker) return;
+    if (!("IntersectionObserver" in window)) {
+      setReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      setReady(true);
+    }, { rootMargin: "0px 0px 120px 0px" });
+    observer.observe(marker);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref}>
+      {ready && <GoogleReviewsBadge className="mt-4" english={english} />}
+    </div>
   );
 }

@@ -7,11 +7,11 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
-import { GoogleReviewsBadge } from "@/components/site/google-reviews";
+import { DeferredGoogleReviewsBadge } from "@/components/site/google-reviews";
 import { availablePathsFR, availablePathsEN } from "@/data/routes";
 import { CONTACT_EMAIL, BRAND_DOMAIN } from "@/config/site";
 
-export function Footer() {
+export function Footer({ reviewsConfigured }: { reviewsConfigured: boolean }) {
   const pathname = usePathname() || "/";
   const isEn = pathname.startsWith("/en");
   const prefix = isEn ? "/en" : "";
@@ -88,10 +88,7 @@ export function Footer() {
                 ? "Quality you can measure: speed, security, results."
                 : "La qualité qui se mesure : vitesse, sécurité, résultats."}
             </p>
-            {/* Google Reviews badge */}
-            <div className="mt-4">
-              <GoogleReviewsBadge />
-            </div>
+            {reviewsConfigured && <DeferredGoogleReviewsBadge english={isEn} />}
           </div>
 
           {/* Navigation */}
