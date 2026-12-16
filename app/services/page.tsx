@@ -114,7 +114,7 @@ export default function ServicesPage() {
             [
               "accompagnement",
               "Mise à jour de site et fiche Google",
-              "99 € pour une page existante et une fiche Google : horaires, infos et photos à partir de vos éléments. Hors création et refonte. Prix HT ou TTC à confirmer avant publication.",
+              "Une page existante et une fiche Google : horaires, infos et photos à partir de vos éléments. Hors création et refonte.",
             ],
           ].map(([id, title, text]) => (
             <article key={id} id={id} className="scroll-mt-28 rounded-2xl border bg-card p-5">

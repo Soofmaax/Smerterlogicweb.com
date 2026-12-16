@@ -45,8 +45,8 @@ export function ShopHome({ en }: { en: boolean }) {
                 ? "Website and Google Business Profile update"
                 : "Mise à jour de site et fiche Google",
               en
-                ? "€99 for one existing page and one Google Business Profile. Update hours, details and photos using supplied materials. Creation and redesign excluded. Tax treatment to be confirmed before publication."
-                : "99 € pour une page existante et une fiche Google. Mise à jour des horaires, infos et photos à partir des éléments fournis. Hors création et refonte. Prix HT ou TTC à confirmer avant publication.",
+                ? "One existing page and one Google Business Profile. Update hours, details and photos using supplied materials. Creation and redesign excluded."
+                : "Une page existante et une fiche Google. Mise à jour des horaires, infos et photos à partir des éléments fournis. Hors création et refonte.",
             ],
             [
               "vitrine",

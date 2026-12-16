@@ -1,16 +1,14 @@
 import worker from "./.open-next/worker.js";
 
-import { handleContact } from "./lib/contact-handler.ts";
 
 const icons = new Map([
   ["/icon", 32], ["/apple-icon", 180], ["/icon-192", 192], ["/icon-512", 512],
 ]);
-const disabled = new Set(["/api/subscribe", "/api/pdf/send", "/api/csp-report"]);
+const disabled = new Set(["/api/contact", "/api/subscribe", "/api/pdf/send", "/api/csp-report"]);
 
 export default {
   async fetch(request, env, ctx) {
     const pathname = new URL(request.url).pathname.replace(/\/$/, "");
-    if (pathname === "/api/contact" && request.method === "POST") return handleContact(request, env);
     if (pathname === "/site.webmanifest") {
       return new Response(null, { status: 308, headers: {
         Location: "/manifest.webmanifest", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",

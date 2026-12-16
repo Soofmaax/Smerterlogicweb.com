@@ -1,5 +1,3 @@
-import { handleContact } from "@/lib/contact-handler";
-
-export function POST(request: Request) {
-  return handleContact(request);
+export function POST() {
+  return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
 }

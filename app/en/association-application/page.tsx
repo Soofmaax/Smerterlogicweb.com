@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/site/reveal";
-import { AssociationApplicationForm } from "@/components/site/association-application-form";
 import { BookingButton } from "@/components/site/booking-modal";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Particles } from "@/components/site/particles";
@@ -40,7 +39,7 @@ export default function AssociationApplicationENPage() {
             goals and constraints so we can discuss what is possible.
           </p>
         </Reveal>
-        <AssociationApplicationForm />
+        <a className="underline" href="https://wa.me/33744407973">Discuss your project on WhatsApp</a>
       </div>
 
       <FinalCTA />

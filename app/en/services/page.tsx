@@ -82,10 +82,9 @@ export default function ServicesPage() {
             Website and Google Business Profile update
           </h3>
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
-            <li>€99 for one existing page and one Google Business Profile.</li>
+            <li>One existing page and one Google Business Profile.</li>
             <li>Hours, information and photos updated from supplied materials.</li>
             <li>Excludes creation and redesign.</li>
-            <li>Tax treatment to be confirmed before publication.</li>
           </ul>
         </div>
       </div>

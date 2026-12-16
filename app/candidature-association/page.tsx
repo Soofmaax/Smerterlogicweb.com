@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/site/reveal";
-import { AssociationApplicationForm } from "@/components/site/association-application-form";
 import { BookingButton } from "@/components/site/booking-modal";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Particles } from "@/components/site/particles";
@@ -39,7 +38,7 @@ export default function CandidatureAssociationPage() {
             Vous représentez une association, un collectif ou un projet à impact et vous avez besoin d’un site ? Décrivez votre situation, vos objectifs et vos contraintes pour échanger sur les possibilités.
           </p>
         </Reveal>
-        <AssociationApplicationForm />
+        <a className="underline" href="https://wa.me/33744407973">Parler de votre projet sur WhatsApp</a>
       </div>
 
       <FinalCTA />

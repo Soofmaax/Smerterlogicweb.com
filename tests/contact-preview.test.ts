@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { POST } from "../app/api/contact/route";
+import { POST as closedContact } from "../app/api/contact/route";
+import { handleContact as POST } from "../lib/contact-handler";
+it("closes the public endpoint", () => expect(closedContact().status).toBe(403));
 
 const origin = "https://preview.example";
 const valid = { name: "Test", email: "test@example.org", message: "Projet fictif", consent: true };
