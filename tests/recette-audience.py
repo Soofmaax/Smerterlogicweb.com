@@ -31,7 +31,7 @@ def run(browser, width, english):
     page.get_by_role("button",name=accept,exact=True).click()
     expect(page.locator("#slw-gtm")).to_have_count(1)
     events=lambda:page.evaluate("(window.dataLayer || []).filter(r => typeof r.event === 'string')")
-    assert [r["event"] for r in events()]==["gtm.js","slw_page_view"],events()
+    assert [r["event"] for r in events()]==["gtm.js","slw_analytics_init","slw_page_view"],events()
     assert events()[-1]["slw_page_location"]==BASE+contact,events()
     # Prevent any external navigation, but leave the page's document capture listener intact.
     page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a[href^=\"https://wa.me\"], a[href^=\"mailto:\"]')) e.preventDefault(); });")
@@ -46,7 +46,7 @@ def run(browser, width, english):
     email.press("Enter")
     assert events()[-1]["slw_contact_method"]=="email"
     assert len([r for r in events() if r["event"]=="slw_contact_click"])==2
-    assert all(not set(r)-{"event","gtm.start","slw_page_location","slw_page_referrer","slw_contact_method"} for r in events())
+    assert all(not set(r)-{"event","gtm.start","slw_disabled","slw_page_location","slw_page_referrer","slw_contact_method"} for r in events())
     assert "private" not in str(events()) and "mailto:" not in str(events()) and "wa.me" not in str(events())
     if not english:
         # A regular Next Link must report exactly one new page view in the same document.

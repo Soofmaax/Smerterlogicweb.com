@@ -6,6 +6,9 @@ script Google. Pour le build public, après validation explicite, le seul
 conteneur prévu est `GTM-W2M3MCFT`; sa seule destination est `G-6582MTB4FE`.
 Ne pas ajouter un script gtag séparé, un iframe GTM, un déclencheur « tous les clics »
 ou une autre injection Cloudflare. Ne pas renseigner d’ID sur un aperçu public.
+Le build de production définit `NEXT_PUBLIC_GA_ID=G-6582MTB4FE` pour
+arrêter l’émission Analytics immédiatement au retrait, avant le rechargement.
+Le site ne charge GTM que sur le domaine canonique (ou en test local explicite).
 
 ## Espace de travail GTM (sans publication)
 
@@ -13,9 +16,12 @@ ou une autre injection Cloudflare. Ne pas renseigner d’ID sur un aperçu publi
   `slw_page_referrer` et `slw_contact_method`. Utiliser le nom exact pour la
   variable et la clé. Ne pas utiliser les variables GTM natives Page URL,
   Referrer, Click URL ou Click Text pour l’envoi à Analytics.
-- Balise Google : `G-6582MTB4FE`, initialisation unique du conteneur,
-  `send_page_view=false`, `allow_google_signals=false`,
-  `allow_ad_personalization_signals=false`, `page_location={{slw_page_location}}`,
+- Balise Google : `G-6582MTB4FE`, déclencheur personnalisé exact
+  `slw_analytics_init` qui fournit les variables nettoyées avant initialisation.
+  Définir `send_page_view`, `allow_google_signals` et
+  `allow_ad_personalization_signals` à `{{slw_disabled}}`, une variable de
+  couche de données booléenne valant `false` (pas la chaîne « false »).
+  Ajouter `page_location={{slw_page_location}}`,
   `page_referrer={{slw_page_referrer}}`. Exiger `analytics_storage`
   et vérifier que les modes publicité restent refusés. Les champs d’URL nettoyés
   sont disponibles dès l’événement d’initialisation du conteneur.

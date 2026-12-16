@@ -24,6 +24,7 @@ function ActiveMeasurement({ english }: { english: boolean }) {
   };
 
   useEffect(() => {
+    if (location.hostname !== "www.smarterlogicweb.com" && id !== "GTM-LOCALTEST") return;
     tracker.current ??= createAudienceTracker(id);
     function onChoiceRequest() { setVisible(true); }
     function onClick(event: MouseEvent) {

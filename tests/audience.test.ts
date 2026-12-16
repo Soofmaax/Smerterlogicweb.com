@@ -6,10 +6,10 @@ import {
 
 import { track } from "@/lib/analytics";
 
-const id = "GTM-EXAMPLE";
+const id = "GTM-LOCALTEST";
 const script = () => document.querySelector<HTMLScriptElement>("#slw-gtm");
 const events = () => ((window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer || [])
-  .filter(row => typeof row.event === "string" && row.event.startsWith("slw_"));
+  .filter(row => typeof row.event === "string" && ["slw_page_view", "slw_contact_click"].includes(row.event));
 
 describe("analytics GA4 without pre-consent collection", () => {
   beforeEach(() => {

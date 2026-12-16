@@ -7,6 +7,11 @@ type GoogleWindow = Window & {
 };
 
 const googleWindow = () => window as GoogleWindow;
+const canonicalHost = "www.smarterlogicweb.com";
+const gaId = process.env.NEXT_PUBLIC_GA_ID || "";
+const analyticsDisabled = (value: boolean) => {
+  if (/^G-[A-Z0-9]+$/.test(gaId)) Reflect.set(window, "ga-disable-" + gaId, value);
+};
 
 
 export function isContainerId(value: string) {
@@ -56,7 +61,11 @@ export function createAudienceTracker(id: string) {
   let lastLocation = "";
 
   function setAllowed(next: boolean) {
-    allowed = next && isContainerId(id) && getAudienceChoice() === true;
+    const host = location.hostname;
+    const isAllowedHost = host === canonicalHost ||
+      (id === "GTM-LOCALTEST" && (host === "127.0.0.1" || host === "localhost" || host === ""));
+    allowed = next && isContainerId(id) && isAllowedHost && getAudienceChoice() === true;
+    analyticsDisabled(!allowed);
     if (!isContainerId(id)) return;
     if (!allowed) {
       lastLocation = "";
@@ -83,8 +92,9 @@ export function createAudienceTracker(id: string) {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     w.dataLayer.push({
-      "gtm.start": Date.now(), event: "gtm.js",
+      event: "slw_analytics_init", slw_disabled: false,
       slw_page_location: analyticsLocation(location.href), slw_page_referrer: safeReferrer(),
     });
     const script = document.createElement("script");
