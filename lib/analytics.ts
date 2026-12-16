@@ -2,6 +2,9 @@ export function track(event: string, props?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
 
   const provider = (process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || "").toLowerCase();
+  // Google measurement uses only the consent-gated, allowlisted audience tracker.
+  if (provider === "ga" || provider === "gtm") return;
+
   const DEBUG = (process.env.NEXT_PUBLIC_ANALYTICS_DEBUG || "0").trim() === "1";
 
   if (DEBUG) {
@@ -35,48 +38,5 @@ export function track(event: string, props?: Record<string, unknown>) {
     return;
   }
 
-  // Google Analytics (only after consent; gtag defined by CookieConsent)
-  if (provider === "ga") {
-    const gtag = (window as any).gtag;
-    if (typeof gtag === "function") {
-      try {
-        gtag("event", event, props || {});
-      } catch {
-        // no-op
-      }
-    }
-    return;
-  }
 
-  // Google Tag Manager: push dataLayer event object
-  if (provider === "gtm") {
-    const dl = (window as any).dataLayer;
-    if (Array.isArray(dl)) {
-      const payload: Record<string, unknown> = { event };
-      if (props && typeof props === "object") {
-        Object.assign(payload, props);
-      }
-      dl.push(payload);
-      if (DEBUG) {
-        try {
-          // eslint-disable-next-line no-console
-          console.debug("[analytics] dataLayer.push", payload);
-        } catch {}
-      }
-    } else {
-      // Fallback to gtag stub if present
-      const gtag = (window as any).gtag;
-      if (typeof gtag === "function") {
-        try {
-          gtag("event", event, props || {});
-          if (DEBUG) {
-            // eslint-disable-next-line no-console
-            console.debug("[analytics] gtag(event)", { event, props });
-          }
-        } catch {
-          // no-op
-        }
-      }
-    }
-  }
 }

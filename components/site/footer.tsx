@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { audienceEnabled } from "@/components/site/audience-measurement";
+import { CONSENT_EVENT } from "@/lib/audience";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
@@ -168,22 +170,24 @@ export function Footer() {
                   </Link>
                 </li>
               ) : null}
-              <li>
-                {/* Open cookie preferences banner */}
-                <button
-                  type="button"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                  onClick={() => {
-                    try {
-                      window.dispatchEvent(new Event("cookie-consent:open"));
-                    } catch {
-                      // ignore
-                    }
-                  }}
-                >
-                  {t.legal.cookies}
-                </button>
-              </li>
+              {audienceEnabled ? (
+                <li>
+                  {/* Open cookie preferences banner */}
+                  <button
+                    type="button"
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                    onClick={() => {
+                      try {
+                        window.dispatchEvent(new Event(CONSENT_EVENT));
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                  >
+                    {t.legal.cookies}
+                  </button>
+                </li>
+              ) : null}
             </ul>
           </nav>
 
