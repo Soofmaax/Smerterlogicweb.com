@@ -8,12 +8,14 @@ import { FinalCTA } from "@/components/site/final-cta";
 import { Particles } from "@/components/site/particles";
 import { GoogleReviewsBadge } from "@/components/site/google-reviews";
 import { QuickLinksEN } from "@/components/site/quick-links-en";
-import { SITE_URL, CONTACT_EMAIL, BRAND_DOMAIN } from "@/config/site";
+import { SITE_URL, CONTACT_EMAIL, BRAND_NAME } from "@/config/site";
+
+const servicesTitle = "Website updates for local businesses";
+const servicesDescription = "Update your website and Google Business Profile: hours, information and photos. One-off service at €99 excl. VAT. New websites and redesigns quoted separately.";
 
 export const metadata = {
-  title: `Services — ${BRAND_DOMAIN}`,
-  description:
-    "Showcase sites, redesigns, optimisation, ongoing support: web services that are simple, fast and results‑oriented.",
+  title: servicesTitle,
+  description: servicesDescription,
   alternates: {
     canonical: "/en/services",
     languages: {
@@ -23,9 +25,8 @@ export const metadata = {
   },
   openGraph: {
     url: `${SITE_URL}/en/services`,
-    title: `Services — ${BRAND_DOMAIN}`,
-    description:
-      "Showcase sites, redesigns, optimisation, ongoing support: simple, fast, results‑oriented.",
+    title: `${servicesTitle} | ${BRAND_NAME}`,
+    description: servicesDescription,
   },
 };
 
@@ -42,12 +43,14 @@ export default function ServicesPage() {
           Offer
         </Badge>
         <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-5xl">
-          Custom sites — simple, fast, focused on results.
+          Website updates for local businesses
         </h1>
         <p className="mt-4 text-foreground/80">
-          Clean interfaces, fast, SEO‑optimised and easy to maintain. You focus on your work — I
-          handle the rest.
+          Keep your hours, information and photos up to date on your website and on Google. Need a new site or a redesign? Ask for a separate quote.
         </p>
+        <Button asChild className="mt-5">
+          <Link href="#accompagnement">See the €99 excl. VAT offer</Link>
+        </Button>
       </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -88,6 +91,9 @@ export default function ServicesPage() {
             <li>Hours, information and photos updated from supplied materials.</li>
             <li>Excludes creation and redesign.</li>
           </ul>
+          <Button asChild className="mt-4" variant="outline">
+            <Link href="/en/contact">Ask about a website update</Link>
+          </Button>
         </div>
       </div>
 

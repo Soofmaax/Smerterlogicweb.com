@@ -15,12 +15,14 @@ import { FinalCTA } from "@/components/site/final-cta";
 import { Particles } from "@/components/site/particles";
 import { RightDotsNav } from "@/components/site/right-dots-nav";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { SITE_URL, CONTACT_EMAIL, BRAND_DOMAIN, COMPANY_NAME } from "@/config/site";
+import { SITE_URL, CONTACT_EMAIL, BRAND_NAME, COMPANY_NAME } from "@/config/site";
+
+const servicesTitle = "Mise à jour de site web pour commerces";
+const servicesDescription = "Actualisez les horaires, infos et photos sur votre site et votre fiche Google. Prestation ponctuelle à 99 € HT. Création et refonte sur devis.";
 
 export const metadata = {
-  title: "Services | Sites statiques professionnels pour TPE & Professions libérales",
-  description:
-    "Création de sites vitrines statiques ultra-rapides pour TPE et professions libérales. Sites stables, sécurisés, sans maintenance technique obligatoire. Accompagnement sur-mesure, contenu, SEO et suivi.",
+  title: servicesTitle,
+  description: servicesDescription,
   alternates: {
     canonical: "/services",
     languages: {
@@ -30,16 +32,15 @@ export const metadata = {
   },
   openGraph: {
     url: `${SITE_URL}/services`,
-    title: `Services | Sites statiques professionnels pour TPE & Professions libérales — ${BRAND_DOMAIN}`,
-    description:
-      "Création de sites vitrines statiques ultra-rapides pour TPE et professions libérales. Sites stables, sécurisés, sans maintenance technique obligatoire. Accompagnement sur-mesure, contenu, SEO et suivi.",
+    title: `${servicesTitle} | ${BRAND_NAME}`,
+    description: servicesDescription,
   },
 };
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: "Création de site vitrine et refonte",
+  serviceType: ["Mise à jour de site web et fiche Google", "Création de site vitrine", "Refonte de site web"],
   provider: {
     "@type": "LocalBusiness",
     name: COMPANY_NAME,
@@ -84,12 +85,14 @@ export default function ServicesPage() {
           Services
         </Badge>
         <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-5xl">
-          Des Sites Web Pensés Pour Votre Activité
+          Mise à jour de site web pour commerces
         </h1>
         <p className="mt-4 text-foreground/80">
-          Du site vitrine simple au site business complet. Choisissez la formule adaptée à vos
-          besoins.
+          Gardez vos horaires, informations et photos à jour sur votre site et sur Google. Pour créer ou refaire votre site, demandez un devis séparé.
         </p>
+        <Button asChild className="mt-5">
+          <Link href="#accompagnement">Voir l’offre à 99 € HT</Link>
+        </Button>
       </section>
 
       {/* Visible breadcrumbs */}
@@ -122,6 +125,11 @@ export default function ServicesPage() {
               <h2 className="font-heading text-xl">{title}</h2>
               {id === "accompagnement" && <MaintenanceOfferPrice />}
               <p>{text}</p>
+              {id === "accompagnement" && (
+                <Button asChild className="mt-4" variant="outline">
+                  <Link href="/contact">Parler de ma mise à jour</Link>
+                </Button>
+              )}
             </article>
           ))}
         </div>

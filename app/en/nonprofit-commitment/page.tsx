@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { BookingButton } from "@/components/site/booking-modal";
 import { GoogleReviewsBadge } from "@/components/site/google-reviews";
 import { Guarantee } from "@/components/site/guarantee";
 import { FinalCTA } from "@/components/site/final-cta";
@@ -85,7 +84,9 @@ export default function NonprofitCommitmentPage() {
           </section>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <BookingButton className="rounded-full" size="lg" label="Discuss my project" />
+            <Button asChild className="rounded-full" size="lg">
+              <Link href="/en/association-application">Discuss my nonprofit project</Link>
+            </Button>
             <Button asChild size="lg" className="rounded-full">
               <TrackedLink
                 href={`mailto:${CONTACT_EMAIL}?subject=Nonprofit%20project`}
