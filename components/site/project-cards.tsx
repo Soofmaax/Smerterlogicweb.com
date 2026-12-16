@@ -12,7 +12,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
             ? "A business website presenting street reservation and logistics services for film shoots and events."
             : "Un site vitrine qui présente les prestations de ventousage et de logistique pour les tournages et les événements."}
         </p>
-        <Link href={casePath("bms", language)} className="mb-2 block text-primary underline">
+        <Link prefetch={full ? undefined : false} href={casePath("bms", language)} className="mb-2 block text-primary underline">
           {en ? "Read the BMS Ventousage case study" : "Lire le cas BMS Ventousage"}
         </Link>
         <a className="text-primary underline" href={getCase("bms", language).website.href}>
@@ -26,7 +26,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
             ? "A WooCommerce shop with a product catalogue and pickup information."
             : "Une boutique WooCommerce avec un catalogue de produits et des informations de retrait."}
         </p>
-        <Link href={casePath("cafe", language)} className="mb-2 block text-primary underline">
+        <Link prefetch={full ? undefined : false} href={casePath("cafe", language)} className="mb-2 block text-primary underline">
           {en ? "Read the Café de Papà case study" : "Lire le cas Café de Papà"}
         </Link>
         <a className="text-primary underline" href={getCase("cafe", language).website.href}>

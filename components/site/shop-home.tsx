@@ -69,7 +69,7 @@ export function ShopHome({ en }: { en: boolean }) {
           {en ? "Selected projects" : "Réalisations"}
         </h2>
         <ProjectCards en={en} />
-        <Link className="mt-4 inline-block text-primary underline" href={en ? "/en/projects" : "/projets"}>
+        <Link prefetch={false} className="mt-4 inline-block text-primary underline" href={en ? "/en/projects" : "/projets"}>
           {en ? "See all projects" : "Voir toutes les réalisations"}
         </Link>
       </section>
