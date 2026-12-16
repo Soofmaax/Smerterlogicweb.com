@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { absoluteUrl, COMPANY_NAME } from "@/config/site";
+import { absoluteUrl, COMPANY_NAME, CONTACT_EMAIL, PHONE_NUMBER_PUBLIC } from "@/config/site";
 import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX } from "@/config/service-update";
 import { parisShowcase as copy } from "@/config/paris-showcase";
 
@@ -18,6 +18,8 @@ export const parisShowcaseMetadata: Metadata = {
 };
 
 export function ParisShowcase() {
+  const whatsappUrl = new URL(`https://wa.me/${PHONE_NUMBER_PUBLIC.replace(/\D/g, "")}`);
+  whatsappUrl.searchParams.set("text", copy.quoteMessage);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -40,8 +42,12 @@ export function ParisShowcase() {
         <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">{copy.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground/80">{copy.intro}</p>
         <Button asChild size="lg" className="mt-6 h-auto min-h-11 rounded-full whitespace-normal text-center">
-          <Link href="/contact">{copy.action}</Link>
+          <a href={whatsappUrl.href}>{copy.action}</a>
         </Button>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <a className="underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>Écrire par e-mail</a>
+          <Link className="underline underline-offset-4" href="/contact">Page Contact</Link>
+        </p>
       </header>
       <section aria-labelledby="needs" className="mt-12 max-w-3xl">
         <h2 id="needs" className="font-heading text-2xl font-semibold">{copy.needsTitle}</h2>
