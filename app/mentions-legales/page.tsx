@@ -1,3 +1,4 @@
+import { PUBLIC_WHATSAPP_URL } from "@/config/whatsapp";
 export const metadata = { title: "Mentions légales" };
 export default function Page() {
   return (
@@ -8,7 +9,7 @@ export default function Page() {
       <p>Directrice de la publication : Salwa ES-SAFI, présidente de SMARTER LOGIC WEB.</p>
       <h2>Hébergeur</h2>
       <p>Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. <a href="tel:+16503198930">+1 (650) 319-8930</a></p>
-      <a className="underline" href="https://wa.me/33744407973">WhatsApp · SMARTER LOGIC WEB</a>
+      <a className="underline" href={PUBLIC_WHATSAPP_URL}>WhatsApp · SMARTER LOGIC WEB</a>
     </section>
   );
 }

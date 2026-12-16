@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappMessageUrl } from "@/config/whatsapp";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export function ContactCardNfc({ name, company, siteDomain, rawPhone, email }: C
   const phoneDigits = rawPhone.replace(/\D/g, "");
 
   const whatsappMessage = "Bonjour, je viens de scanner votre carte SmarterLogicWeb et je souhaite parler de mon projet.";
-  const whatsappHref = phoneDigits ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(whatsappMessage)}` : undefined;
+  const whatsappHref = phoneDigits ? whatsappMessageUrl(phoneDigits, whatsappMessage) : undefined;
 
   const emailSubject = "Contact via carte SmarterLogicWeb";
   const emailBody =

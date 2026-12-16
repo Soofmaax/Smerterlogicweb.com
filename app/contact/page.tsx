@@ -1,3 +1,4 @@
+import { PUBLIC_WHATSAPP_URL } from "@/config/whatsapp";
 
 export const metadata = {
   title: "Contact",
@@ -11,7 +12,7 @@ export default function Page() {
       <div className="card-elevated rounded-[28px] border bg-card p-5 md:p-9">
         <h1 className="font-heading text-4xl font-bold">Contact</h1>
         <p className="my-4">Décrivez votre projet, même si vous n’avez pas encore de site.</p>
-        <a className="underline" href="https://wa.me/33744407973">Parler de votre projet sur WhatsApp</a>
+        <a className="underline" href={PUBLIC_WHATSAPP_URL}>Parler de votre projet sur WhatsApp</a>
       </div>
     </section>
   );

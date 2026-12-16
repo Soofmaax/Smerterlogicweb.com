@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "SmarterLogicWeb — Site vitrine Next.js 14 (FR/EN) premium, sécurisé et orienté conversion.",
+  "description": "SmarterLogicWeb — Site vitrine Next.js 15 (FR/EN) premium, sécurisé et orienté conversion.",
   "author": "SmarterLogicWeb <sonia@smarterlogicweb.com>",
   "homepage": "https://www.smarterlogicweb.com",
   "repository": {
@@ -64,6 +64,9 @@
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",
     "@commitlint/config-conventional": "^19.5.0",
+    "@cspell/dict-en_us": "4.4.46",
+    "@cspell/dict-fr-fr": "2.3.3",
+    "@cspell/dict-software-terms": "5.4.16",
     "@netlify/plugin-nextjs": "^5.8.0",
     "@opennextjs/cloudflare": "1.21.0",
     "@tailwindcss/typography": "^0.5.13",

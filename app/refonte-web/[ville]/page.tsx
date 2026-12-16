@@ -1,3 +1,4 @@
+import { toSentence } from "@/lib/to-sentence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocalCityBySlug, getAllLocalCitySlugs } from "@/data/local-cities";
@@ -71,13 +72,6 @@ export async function generateMetadata({ params: routeParams }: Params) {
       url: absoluteUrl(`/refonte-web/${city.slug}`),
     },
   };
-}
-
-function toSentence(list: string[]): string {
-  if (list.length <= 1) return list.join("");
-  const head = list.slice(0, -1).join(", ");
-  const tail = list[list.length - 1];
-  return `${head} et ${tail}`;
 }
 
 const faqForCityRefonte = (cityName: string) => {

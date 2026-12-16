@@ -10,19 +10,17 @@ WRANGLER_SEND_METRICS=false pnpm exec wrangler deploy --dry-run --outdir /tmp/sm
 WRANGLER_SEND_METRICS=false pnpm cf:preview
 ```
 
-Le Worker n'a ni route de domaine personnalisé ni stockage persistant. Les fichiers Markdown et les newsletters sont préparés à la compilation. Une modification de ces fichiers demande une nouvelle compilation. Les images sont servies sans transformation Cloudflare. Les fichiers de polices latines et leurs licences sont dans app/fonts.
+Les fichiers Markdown et les newsletters sont préparés à la compilation. Une modification de ces fichiers demande une nouvelle compilation. Les images sont servies sans transformation Cloudflare. Les fichiers de polices latines et leurs licences sont dans app/fonts.
 
-## Formulaire
+## Contact servi
 
-Sur /contact et /en/contact, utiliser uniquement des données fictives. Le navigateur envoie un POST JSON vers /api/contact. Le serveur contrôle l'origine, le format, la taille en octets, le consentement et les champs. Le champ piège doit rester vide. Une réussite renvoie HTTP 200 et {"simulated":true}. Le formulaire et son serveur n'enregistrent aucun champ et n'appellent aucun fournisseur de messagerie. Les liens e-mail et WhatsApp ouvrent les applications habituelles.
+Le parcours public part de l’accueil français ou anglais et conduit à une page de contact avec le lien WhatsApp professionnel. Le lien ouvre WhatsApp à l’initiative du visiteur. La vérification locale porte sur sa destination et ne nécessite aucun envoi.
 
-Le transport serveur est simulé par défaut. Seul CONTACT_MODE=live active le chemin Resend. Il exige RESEND_API_KEY (secret Worker), CONTACT_FROM (adresse vérifiée chez le fournisseur) et une liaison de limitation de fréquence CONTACT_RATE_LIMIT, à définir pour un Worker de production distinct. Le destinataire est fixé côté serveur à sonia@smarterlogicweb.com. Reply-To reçoit l’adresse validée. Une clé d’idempotence accompagne les tentatives répétées ; le fournisseur reçoit uniquement un message texte. Les réponses 429 et 503 ne contiennent ni donnée de contact ni détail du fournisseur. Aucun de ces réglages n’est activé pour la recette. La vérification de la boîte en émission et réception, le libellé du formulaire réel et les informations de confidentialité sont des préalables à l’activation.
+Le Worker renvoie 403 pour les API de contact, d’abonnement, d’envoi de PDF et de rapport CSP. La route Next de soumission de contact est également fermée. Le gestionnaire conservé dans `lib/contact-handler.ts` est testé isolément avec un transport factice. Un changement de variable ne suffit pas à ouvrir la route. Toute activation future nécessite une validation distincte de la boîte professionnelle, des paramètres serveur et du parcours réel.
 
-## Avant le changement de domaine
+## Configuration et contrôles
 
-Contrôler les temps CPU et le démarrage à froid sur le compte Free, les parcours métier et villes, le blog bilingue, les PDF, le manifeste et les liens externes. Les rapports CSP, Analytics, les pixels et IndexNow sont désactivés. Les envois de PDF, les abonnements et le collecteur CSP sont bloqués sur le Worker de recette. Les services qui nécessitent des identifiants de production ne sont pas validés. Prévoir séparément la restauration du référencement, des intégrations souhaitées et de la politique de cache avant toute bascule.
-
-Les formulaires Netlify secondaires (association et formulaire caché Easter Eggs) ne sont pas migrés. Le Worker refuse leur POST vers /merci. Sanity Studio reste inclus dans le bundle, mais sa connexion au projet de production est bloquée par la politique CSP de recette.
+`wrangler.jsonc` définit le point d’entrée `preview-worker.js` et les assets OpenNext. Le fichier ne déclare aucun domaine personnalisé. Les réglages externes du compte Cloudflare sont distincts du dépôt. Vérifier le manifeste historique (308), les contacts FR/EN, le menu au clavier et les en-têtes noindex sur le Worker local. Le dry-run mesure la taille sans publier. La limite de taille Free est de 64 Mio non compressés ; vérifier aussi les limites CPU lors d’une revue d’exploitation séparée.
 
 ### Validation éditoriale et légale avant publication
 
@@ -39,3 +37,15 @@ Les formulaires Netlify secondaires (association et formulaire caché Easter Egg
 3. Construire une configuration de production séparée. Dans la recette, conserver X-Robots-Tag, les métadonnées noindex et robots.txt Disallow. En production, revoir séparément les en-têtes Worker, ceux des assets statiques, les métadonnées et robots.txt. Garder merci, les utilitaires et l’administration hors index.
 4. Vérifier les canonicals et les alternances FR/EN sur le domaine final ; vérifier les URLs 200 du sitemap, l’exclusion des confirmations et les liens internes. Comparer les pages création/refonte par ville : supprimer du sitemap les doublons sans matière locale validée, décider d’une consolidation, d’un canonical ou d’un noindex avant indexation.
 5. Après autorisation de bascule, tester les URL prioritaires sur le domaine. Si les erreurs, le CPU ou le contact dépassent les seuils convenus, rétablir la version et le routage précédents, puis vérifier de nouveau. Garder IndexNow et la télémétrie désactivés tant que leur activation n’a pas été décidée.
+
+## Test navigateur local
+
+Avec le Worker local sur le port 8787 et Python dans un environnement virtuel :
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/worker_journey.py
+```
+
+La variable facultative `CHROMIUM_PATH` permet de sélectionner un Chromium déjà installé.

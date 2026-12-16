@@ -1,12 +1,13 @@
 "use client";
 
+import { PUBLIC_WHATSAPP_URL } from "@/config/whatsapp";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 
 function getWhatsappUrl() {
-  return process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/33744407973";
+  return process.env.NEXT_PUBLIC_WHATSAPP_URL || PUBLIC_WHATSAPP_URL;
 }
 
 export function WhatsAppFloat() {

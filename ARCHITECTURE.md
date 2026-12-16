@@ -24,7 +24,6 @@ Aperçu de l’architecture et des principaux composants.
   - ui/badge.tsx: badge (variants)
   - site/header.tsx: header avec nav bilingue (desktop dropdown + mobile drawer)
   - site/footer.tsx: footer en grille, liant pages légales/social/email
-  - site/stats-card.tsx: cartes statistiques “curveball-like”
 
 - data/
   - stats.ts: contenu des cartes Statistiques (FR/EN). En prod, remplacez les placeholders.
