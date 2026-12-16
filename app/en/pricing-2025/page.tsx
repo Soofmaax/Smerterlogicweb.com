@@ -122,7 +122,7 @@ export default function Pricing2025ENPage() {
         </p>
       </section>
 
-      <FinalCTA />
+      <FinalCTA language="en" />
 
       {/* Quick links — bottom of page */}
       <section className="mx-auto w-full max-w-3xl px-6 py-8">

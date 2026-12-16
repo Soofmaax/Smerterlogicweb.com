@@ -2,7 +2,7 @@
 export const metadata = {
   title: "Contact",
   description: "Tell me about your project, even if you do not have a website yet.",
-  alternates: { canonical: "/en/contact" },
+  alternates: { canonical: "/en/contact", languages: { fr: "/contact", en: "/en/contact" } },
 };
 
 export default function Page() {
