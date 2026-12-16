@@ -17,6 +17,10 @@ describe("Language switch on published paths", () => {
     (path) => expect(switchLocalePath(path)).toBe("/en/blog"),
   );
 
+  it("points the French-only Paris service page to the English Services page", () => {
+    expect(switchLocalePath("/creation-site-internet/paris")).toBe("/en/services");
+  });
+
   it("recognises /en as a full path segment only", () => {
     expect(switchLocalePath("/engagement-associatif")).toBe("/en/nonprofit-commitment");
     expect(switchLocalePath("/en/nonprofit-commitment")).toBe("/engagement-associatif");

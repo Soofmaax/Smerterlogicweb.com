@@ -91,6 +91,7 @@ export function switchLocalePath(path: string): string {
   const exact = translatedBlogPaths.get(normalized) ?? reverseBlogPaths.get(normalized);
   if (exact) return exact;
   if (frenchOnlyBlogPaths.has(normalized)) return "/en/blog";
+  if (normalized === "/creation-site-internet/paris") return "/en/services";
 
   const isEnglish = normalized === "/en" || normalized.startsWith("/en/");
   const p = isEnglish ? normalized.slice(3) || "/" : normalized;

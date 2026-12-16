@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { parisShowcase } from "@/config/paris-showcase";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
@@ -103,6 +104,9 @@ export default function ServicesPage() {
             <article id={project.id} key={project.id} className="scroll-mt-24 rounded-[28px] border bg-card p-5">
               <h3 className="font-heading text-xl font-semibold">{project.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-foreground/80">{project.text}</p>
+              {project.id === "vitrine" && (
+                <Link href={parisShowcase.path} prefetch={false} className="mt-3 block text-sm text-primary underline underline-offset-4">Création de site vitrine à Paris</Link>
+              )}
               {project.link && (
                 <Link href={project.link} prefetch={false} className="mt-3 inline-block text-sm text-primary underline underline-offset-4">{project.label}</Link>
               )}

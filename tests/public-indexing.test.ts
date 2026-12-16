@@ -1,6 +1,7 @@
 import { blogPath, caseKeys, casePath } from "@/config/blog-cases";
 import { localBusinessGuide } from "@/config/blog-guides";
 import { charlotteCasePath } from "@/config/blog-charlotte";
+import { parisShowcase } from "@/config/paris-showcase";
 import { describe, expect, it, vi } from "vitest";
 import { getIndexingRoute, enableIndexingOnPublicResponse } from "../public-indexing.js";
 
@@ -24,7 +25,7 @@ describe("Public indexing rollout", () => {
     const sitemap = getIndexingRoute(get("/sitemap.xml"), on);
     expect(sitemap).toBeInstanceOf(Response);
     const xml = await (sitemap as Response).text();
-    expect(xml.match(/<loc>/g)).toHaveLength(20);
+    expect(xml.match(/<loc>/g)).toHaveLength(21);
     for (const locale of ["fr", "en"] as const) {
       for (const path of [blogPath(locale), ...caseKeys.map(key => casePath(key, locale))]) {
         expect(getIndexingRoute(get(path), on)).toBe("public-page");
@@ -40,6 +41,10 @@ describe("Public indexing rollout", () => {
     expect(xml).toContain(`<loc>${canonical}${charlotteCasePath}</loc>`);
     expect(getIndexingRoute(get(charlotteCasePath, "https://slw-test.workers.dev"), on)).toBeNull();
     expect(getIndexingRoute(get("/en" + charlotteCasePath), on)).toBeNull();
+    expect(getIndexingRoute(get(parisShowcase.path), on)).toBe("public-page");
+    expect(xml).toContain(`<loc>${canonical}${parisShowcase.path}</loc>`);
+    expect(getIndexingRoute(get(parisShowcase.path, "https://slw-test.workers.dev"), on)).toBeNull();
+    expect(getIndexingRoute(get("/creation-site-internet/niort"), on)).toBeNull();
     expect(xml).not.toContain("/archives");
     expect(xml).not.toContain("/merci");
     const robots = getIndexingRoute(get("/robots.txt"), on);

@@ -3,6 +3,7 @@ const canonicalHost = `www.${domain}`;
 const canonicalOrigin = `https://${canonicalHost}`;
 const publicPages = new Set([
   "/", "/services", "/projets", "/a-propos", "/contact", "/engagement-associatif",
+  "/creation-site-internet/paris",
   "/en", "/en/services", "/en/projects", "/en/about", "/en/contact", "/en/nonprofit-commitment",
   // Only original, reviewed articles and their curated hubs. The legacy archive remains noindex.
   "/blog", "/blog/bms-ventousage-site-vitrine", "/blog/cafe-de-papa-boutique-woocommerce",
