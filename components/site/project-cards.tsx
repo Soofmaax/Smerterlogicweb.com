@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { casePath } from "@/config/blog-cases";
+import { casePath, getCase } from "@/config/blog-cases";
 
 export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean }) {
   const language = en ? "en" : "fr";
@@ -15,7 +15,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
         <Link href={casePath("bms", language)} className="mb-2 block text-primary underline">
           {en ? "Read the BMS Ventousage case study" : "Lire le cas BMS Ventousage"}
         </Link>
-        <a className="text-primary underline" href="https://bmsventouse.fr">
+        <a className="text-primary underline" href={getCase("bms", language).website.href}>
           {en ? "Visit the BMS website" : "Visiter le site de BMS"}
         </a>
       </article>
@@ -29,7 +29,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
         <Link href={casePath("cafe", language)} className="mb-2 block text-primary underline">
           {en ? "Read the Café de Papà case study" : "Lire le cas Café de Papà"}
         </Link>
-        <a className="text-primary underline" href="https://lacampina.fr/">
+        <a className="text-primary underline" href={getCase("cafe", language).website.href}>
           {en ? "Visit the shop" : "Visiter la boutique"}
         </a>
       </article>

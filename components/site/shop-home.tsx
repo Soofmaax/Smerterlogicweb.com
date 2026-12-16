@@ -58,11 +58,20 @@ export function ShopHome({ en }: { en: boolean }) {
             <Link href={contact}>{en ? "Discuss my project" : "Parler de mon projet"}</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href={en ? "/en/projects" : "/projets"}>
+            <a href="#cases">
               {en ? "See my work" : "Voir mes réalisations"}
-            </Link>
+            </a>
           </Button>
         </div>
+      </section>
+      <section id="cases" className="scroll-mt-24" aria-labelledby="selected-projects">
+        <h2 id="selected-projects" className="mb-5 font-heading text-3xl">
+          {en ? "Selected projects" : "Réalisations"}
+        </h2>
+        <ProjectCards en={en} />
+        <Link className="mt-4 inline-block text-primary underline" href={en ? "/en/projects" : "/projets"}>
+          {en ? "See all projects" : "Voir toutes les réalisations"}
+        </Link>
       </section>
       {!en && expertise}
       <section className="mx-auto max-w-3xl rounded-[24px] border bg-card p-6 text-center card-elevated">
@@ -74,10 +83,6 @@ export function ShopHome({ en }: { en: boolean }) {
             ? "Before making the trip, customers can check your opening hours, browse your services and find out how to reach you."
             : "Avant de se déplacer, vos clients peuvent consulter vos horaires, découvrir vos prestations et savoir comment vous joindre."}
         </p>
-      </section>
-      <section id="cases" className="scroll-mt-24">
-        <h2 className="mb-5 font-heading text-3xl">{en ? "Selected projects" : "Réalisations"}</h2>
-        <ProjectCards en={en} />
       </section>
       {en && expertise}
       <section>

@@ -1,6 +1,8 @@
 export type CaseLanguage = "fr" | "en";
 export type CaseKey = "bms" | "cafe";
 
+type CaseLink = { href: string; label: string };
+
 export type CaseCopy = {
   slug: string;
   type: string;
@@ -8,8 +10,8 @@ export type CaseCopy = {
   description: string;
   intro: string;
   sections: { title: string; paragraphs: string[] }[];
-  exampleHref: string;
-  exampleLabel: string;
+  website: CaseLink;
+  examples: CaseLink[];
 };
 
 const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
@@ -32,8 +34,11 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
           "Présentez un service par page quand le client ne pose pas les mêmes questions pour chaque prestation. Puis, près du bouton de contact, dites ce qu’il doit vous envoyer. C’est souvent plus utile qu’un formulaire plus long ou qu’un bouton générique seul.",
         ] },
       ],
-      exampleHref: "https://bmsventouse.fr/",
-      exampleLabel: "Voir le site de BMS Ventousage",
+      website: { href: "https://bmsventouse.fr/", label: "Voir le site de BMS Ventousage" },
+      examples: [
+        { href: "https://bmsventouse.fr/services/", label: "Découvrir les prestations" },
+        { href: "https://bmsventouse.fr/contact/", label: "Voir comment demander un devis" },
+      ],
     },
     en: {
       slug: "bms-ventousage-service-website",
@@ -53,8 +58,11 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
           "Separate services when buyers need different answers. Then, next to your contact button, tell them what will help you respond. Clear instructions can be more useful than another form field.",
         ] },
       ],
-      exampleHref: "https://bmsventouse.fr/",
-      exampleLabel: "Visit the BMS Ventousage website",
+      website: { href: "https://bmsventouse.fr/", label: "Visit the BMS Ventousage website" },
+      examples: [
+        { href: "https://bmsventouse.fr/services/", label: "Browse the services (in French)" },
+        { href: "https://bmsventouse.fr/contact/", label: "See how to request a quote (in French)" },
+      ],
     },
   },
   cafe: {
@@ -76,8 +84,11 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
           "Mettez en premier les informations qui aident à choisir : le format, la compatibilité ou le mode de préparation selon le produit. Donnez ensuite un chemin clair vers la fiche et les informations pratiques. Le catalogue peut ainsi répondre aux questions de base avant même qu’un client vous écrive.",
         ] },
       ],
-      exampleHref: "https://lacampina.fr/cafes/",
-      exampleLabel: "Voir le catalogue de cafés",
+      website: { href: "https://lacampina.fr/", label: "Voir la boutique Café de Papà" },
+      examples: [
+        { href: "https://lacampina.fr/cafes/", label: "Parcourir le catalogue de cafés" },
+        { href: "https://lacampina.fr/produit/cafe-du-perou/", label: "Voir les moutures du café du Pérou" },
+      ],
     },
     en: {
       slug: "cafe-de-papa-woocommerce-store",
@@ -97,8 +108,11 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
           "Lead with what helps customers choose: size, compatibility or preparation, depending on the product. Then link clearly to product and practical information, so the catalogue answers the basic questions before a customer needs to write.",
         ] },
       ],
-      exampleHref: "https://lacampina.fr/cafes/",
-      exampleLabel: "View the coffee catalogue",
+      website: { href: "https://lacampina.fr/", label: "Visit the Café de Papà shop" },
+      examples: [
+        { href: "https://lacampina.fr/cafes/", label: "Browse the coffee catalogue (in French)" },
+        { href: "https://lacampina.fr/produit/cafe-du-perou/", label: "See the Peru coffee grind options (in French)" },
+      ],
     },
   },
 };
