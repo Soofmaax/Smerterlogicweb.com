@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { blogPath, caseKeys, casePath, getCase, type CaseKey, type CaseLanguage } from "@/config/blog-cases";
 import { absoluteUrl } from "@/config/site";
@@ -111,6 +112,9 @@ export function BlogCaseArticle({ caseKey, language }: { caseKey: CaseKey; langu
         <p className="text-sm text-muted-foreground">{article.type}</p>
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight md:text-5xl">{article.title}</h1>
         <p className="mt-4 text-lg text-foreground/80">{article.intro}</p>
+        <Button asChild variant="outline" className="mt-5 h-auto min-h-10 whitespace-normal text-left">
+          <a href={article.website.href}>{article.website.label}</a>
+        </Button>
       </header>
       {article.sections.map(({ title, paragraphs }, index) => (
         <section key={title} aria-labelledby={`case-section-${index}`} className="mt-8">
@@ -118,11 +122,16 @@ export function BlogCaseArticle({ caseKey, language }: { caseKey: CaseKey; langu
           {paragraphs.map(p => <p key={p} className="mt-3 leading-relaxed text-foreground/80">{p}</p>)}
         </section>
       ))}
-      <div className="mt-8 rounded-[28px] border bg-card p-6">
-        <a href={article.exampleHref} className="text-primary underline">{article.exampleLabel}</a>
-        <Link href={ui.servicesHref} className="mt-3 block text-primary underline">{ui.services}</Link>
-      </div>
+      <section className="mt-8 rounded-[28px] border bg-card p-6" aria-labelledby="case-live">
+        <h2 id="case-live" className="font-heading text-xl font-semibold">{language === "en" ? "Explore the live project" : "Le parcours sur le site"}</h2>
+        <ul className="mt-3 space-y-3">
+          {article.examples.map(({ href, label }) => (
+            <li key={href}><a className="text-primary underline" href={href}>{label}</a></li>
+          ))}
+        </ul>
+      </section>
       <div className="mt-6 flex flex-col gap-3">
+        <Link href={ui.servicesHref} className="text-primary underline">{ui.services}</Link>
         <Link href={casePath(other, language)} className="text-primary underline">{ui.next} : {getCase(other, language).title}</Link>
         <Link href={blogPath(language)} className="text-primary underline">{ui.back}</Link>
       </div>
