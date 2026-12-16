@@ -29,9 +29,13 @@ export default {
     }
     const indexingRoute = getIndexingRoute(request, env);
     if (indexingRoute instanceof Response) return indexingRoute;
-    const response = await worker.fetch(request, env, ctx);
+    // Pass the same decision to Next for HTML and client navigation requests.
+    // Override any value supplied by the caller.
+    const headers = new Headers(request.headers);
+    headers.set("x-slw-public-page", indexingRoute === "public-page" ? "1" : "0");
+    const response = await worker.fetch(new Request(request, { headers }), env, ctx);
     return indexingRoute === "public-page"
-      ? enableIndexingOnPublicResponse(request, response)
+      ? enableIndexingOnPublicResponse(response)
       : response;
   },
 };

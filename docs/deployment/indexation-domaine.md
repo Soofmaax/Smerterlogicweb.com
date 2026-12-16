@@ -1,24 +1,29 @@
-# Bascule d’indexation après validation du domaine
+# Indexation du domaine officiel
 
-La variante conserve le noindex partout. Une fois le design et le domaine canonique confirmés :
+La liste `publicPages` dans `public-indexing.js` alimente le sitemap public et la décision par requête. Le Worker autorise uniquement les requêtes GET ou HEAD en HTTPS sur le domaine canonique exact, pour un chemin listé et avec `SLW_PUBLIC_INDEXING=on`. Le domaine nu redirige vers www pour les chemins ouverts. Les paramètres de requête ne sont pas repris dans cette redirection.
 
-1. Recenser les sources de noindex (en-têtes Worker et Next, métadonnées HTML, robots.txt et fichiers statiques). Appliquer la décision selon le nom d’hôte exact de la requête. Tout hôte inconnu, workers.dev inclus, garde son noindex et son robots.txt restrictif. Isoler les caches par hôte, y compris les réponses générées au build.
-2. Sur le seul domaine canonique validé, autoriser les pages publiques dans robots.txt et supprimer leurs directives noindex HTML et HTTP. Exclure les pages merci, les URL techniques et les doublons locaux du sitemap. Vérifier canonical et hreflang FR/EN. Garder les pages privées ou sans valeur de recherche hors index.
-3. Avant activation puis après, contrôler sur les deux hôtes les réponses GET de /, /en, /contact, /robots.txt, /sitemap.xml et une URL inconnue : statut, corps HTML, directives HTTP, liens absolus et 404. Tester les deux ordres de visite pour détecter une fuite de cache.
-4. Soumettre le sitemap du domaine officiel après contrôle. Pour revenir en arrière, restaurer la version précédente avec noindex, invalider les réponses mises en cache et répéter les contrôles.
+Le Worker transmet la décision à Next, qui construit les métadonnées de la réponse HTML et celles des navigations côté client. Les en-têtes HTTP restent restrictifs par défaut. La page Paris précompilée possède des métadonnées neutres et dépend de l’en-tête HTTP pour son exclusion en aperçu. Les pages explicitement restreintes conservent leurs propres métadonnées.
 
-## Premier lot : activation sur le domaine officiel
+Le sitemap public contient les seules URL approuvées. Les autres hôtes et le mode désactivé utilisent le comportement de repli de Next, avec un robots.txt restrictif et un sitemap générique distinct. Noindex ne contrôle pas l’accès aux contenus.
 
-Après validation des pages et de leur ouverture à Google, la branche déployée
-déclare `SLW_PUBLIC_INDEXING=on` dans `wrangler.jsonc`. La valeur est ainsi
-réappliquée à chaque déploiement sans changement DNS. Seuls les 12 chemins publics validables, sur
-`www.smarterlogicweb.com`, peuvent devenir indexables. Le site de recette,
-les hôtes inattendus, les pages d’administration, de confirmation et les pages
-locales ou articles non revus restent inchangés. Le sitemap live est limité
-aux 12 pages de ce premier lot, pas aux 262 URL auparavant listées.
+## Vérifier localement
 
-Après activation autorisée : vérifier les pages, le robots.txt réellement
-servi (Cloudflare peut le compléter), le sitemap et le noindex sur workers.dev.
-Vérifier aussi les 404, les redirections apex vers www et l’alternance FR/EN.
-Ne soumettre le sitemap à la propriété Search Console convenable qu’après
-ces contrôles. Remettre `SLW_PUBLIC_INDEXING` à `off` dans `wrangler.jsonc` et redéployer pour rétablir les protections ; en urgence, revenir à la dernière version protégée.
+Avec Node et pnpm aux versions du projet, préparer la compilation sans secrets :
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+TZ=UTC pnpm test:ci
+NEXT_TELEMETRY_DISABLED=1 TZ=UTC pnpm cf:build
+WRANGLER_SEND_METRICS=false pnpm exec wrangler deploy --dry-run --outdir /tmp/slw-dry-run
+WRANGLER_SEND_METRICS=false pnpm exec wrangler dev --local --local-protocol https --port 8199
+```
+
+Dans un autre terminal, avec Python Playwright et Chromium installés :
+
+```sh
+WORKER_PORT=8199 EXPECT_PUBLIC_INDEXING=on python tests/public_worker_robots.py
+```
+
+Pour le contrôle négatif, redémarrer le même Worker local avec `--var SLW_PUBLIC_INDEXING:off` et relancer le test avec `EXPECT_PUBLIC_INDEXING=off`. Si Chromium est installé par le système, indiquer son chemin dans `CHROMIUM_PATH`. Le navigateur associe les deux noms de domaine à la boucle locale.
+
+Après un changement autorisé, vérifier la liste exacte des URL du sitemap, les canonicals, les réponses GET/HEAD et le DOM après navigation sur les deux hôtes. Contrôler également les erreurs 404, la redirection du domaine nu et les pages protégées. Un retour à la configuration désactivée rétablit les en-têtes de protection ; le changement sur le compte et toute opération Search Console relèvent d’une intervention distincte.

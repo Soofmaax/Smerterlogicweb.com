@@ -2,7 +2,7 @@ import { blogPath, caseKeys, casePath } from "@/config/blog-cases";
 import { localBusinessGuide } from "@/config/blog-guides";
 import { charlotteCasePath } from "@/config/blog-charlotte";
 import { parisShowcase } from "@/config/paris-showcase";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { getIndexingRoute, enableIndexingOnPublicResponse } from "../public-indexing.js";
 
 const on = { SLW_PUBLIC_INDEXING: "on" };
@@ -58,22 +58,18 @@ describe("Public indexing rollout", () => {
     expect(getIndexingRoute(get("/api/contact", "https://smarterlogicweb.com"), on)).toBeNull();
   });
 
-  it("only removes inherited preview metadata on successful HTML responses", () => {
-    const transform = vi.fn((response: Response) => response);
-    const rewriter = { on: vi.fn().mockReturnValue({ transform }) };
-    const response = enableIndexingOnPublicResponse(get("/contact"), new Response("html", {
-      headers: { "Content-Type": "text/html", "X-Robots-Tag": "noindex, nofollow", "X-Other": "keep" },
-    }), () => rewriter as never);
-    expect(response.headers.get("X-Robots-Tag")).toBeNull();
-    expect(response.headers.get("X-Other")).toBe("keep");
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
-    const handler = rewriter.on.mock.calls[0][1];
-    const remove = vi.fn();
-    handler.element({ getAttribute: () => "noindex, nofollow", remove });
-    handler.element({ getAttribute: () => "noindex", remove });
-    expect(remove).toHaveBeenCalledTimes(1);
+  it("opens only successful HTML and preserves its body and other headers", async () => {
+    const html = '<meta name="robots" content="noindex">';
+    const headers = { "Content-Type": "text/html", "X-Robots-Tag": "noindex", "X-Other": "keep" };
+    const opened = enableIndexingOnPublicResponse(new Response(html, { headers }));
+    expect(opened.headers.get("X-Robots-Tag")).toBeNull();
+    expect(opened.headers.get("Cache-Control")).toBe("no-store");
+    expect(opened.headers.get("X-Other")).toBe("keep");
+    expect(await opened.text()).toBe(html);
 
-    const missing = new Response("Not found", { status: 404, headers: { "Content-Type": "text/html", "X-Robots-Tag": "noindex" } });
-    expect(enableIndexingOnPublicResponse(get("/404"), missing)).toBe(missing);
+    const missing = new Response("Not found", { status: 404, headers });
+    expect(enableIndexingOnPublicResponse(missing)).toBe(missing);
+    const data = new Response("{}", { headers: { "Content-Type": "application/json" } });
+    expect(enableIndexingOnPublicResponse(data)).toBe(data);
   });
 });
