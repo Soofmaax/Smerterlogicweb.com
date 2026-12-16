@@ -1,20 +1,14 @@
-import Link from "next/link";
-
 export const metadata = { title: "Legal notice" };
 export default function Page() {
   return (
     <section className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="font-heading text-4xl font-bold">Legal notice</h1>
-      <p className="mt-5">
-        Registered office : 32 rue de Paris, 92100 Boulogne-Billancourt. SIREN : 994 493 757.
-      </p>
-      <p className="my-5">
-        This private preview is for review. Publisher and hosting details must be verified before
-        public release.
-      </p>
-      <Link className="underline" href="/en/contact">
-        Contact
-      </Link>
+      <h2>Publisher</h2>
+      <p>SMARTER LOGIC WEB, a French société par actions simplifiée (SAS). Registered office: 32 rue de Paris, 92100 Boulogne-Billancourt, France. SIREN: 994 493 757.</p>
+      <p>Publication director: Salwa ES-SAFI, President of SMARTER LOGIC WEB.</p>
+      <h2>Hosting provider</h2>
+      <p>Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. <a href="tel:+16503198930">+1 (650) 319-8930</a></p>
+      <a className="underline" href="https://wa.me/33744407973">WhatsApp · SMARTER LOGIC WEB</a>
     </section>
   );
 }
