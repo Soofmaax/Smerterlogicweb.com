@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 import { Header } from "@/components/site/header";
+import { AudienceMeasurement } from "@/components/site/audience-measurement";
 import { Footer } from "@/components/site/footer";
 import { UXEnhancer } from "@/components/site/ux-enhancer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
@@ -201,7 +202,7 @@ export default async function RootLayout({
         {/* Right-hand friendly floating actions removed on request (mobile clutter) */}
 
         {/* Easter Eggs (fun, non-intrusive) */}
-        {/* Cookie consent (shown when using GA/GTM or others) */}
+        <AudienceMeasurement english={htmlLang === "en"} />
       </body>
     </html>
   );

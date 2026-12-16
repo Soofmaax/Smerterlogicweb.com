@@ -2,6 +2,9 @@ export function track(event: string, props?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
 
   const provider = (process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER || "").toLowerCase();
+  // GA4 uses the consent-gated, allowlisted tracker in slw-ga4.ts only.
+  if (provider === "ga") return;
+
   const DEBUG = (process.env.NEXT_PUBLIC_ANALYTICS_DEBUG || "0").trim() === "1";
 
   if (DEBUG) {
@@ -28,19 +31,6 @@ export function track(event: string, props?: Record<string, unknown>) {
       try {
         // Standard event, props ignored by umami default API
         umami.track(event);
-      } catch {
-        // no-op
-      }
-    }
-    return;
-  }
-
-  // Google Analytics (only after consent; gtag defined by CookieConsent)
-  if (provider === "ga") {
-    const gtag = (window as any).gtag;
-    if (typeof gtag === "function") {
-      try {
-        gtag("event", event, props || {});
       } catch {
         // no-op
       }
