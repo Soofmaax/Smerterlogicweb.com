@@ -1,0 +1,9 @@
+Vitrine de rétablissement bilingue, indépendante du Worker OpenNext de recette. Sélectionner explicitement wrangler.production.jsonc. Seul production/assets est publié avec le Worker. Dix pages (accueil, services, projets, contact et mentions FR/EN), robots.txt et sitemap.xml. Les anciennes URL du blog, des villes et des autres rubriques répondent 404 : préparer une table de conservation/redirections et valider ce périmètre avant bascule.
+
+Tester avec node production/check.mjs puis pnpm exec wrangler deploy --config wrangler.production.jsonc --dry-run. Pour le runtime local, pnpm exec wrangler dev --local --config wrangler.production.jsonc.
+
+Avant ouverture : contrôler visuellement le bouton WhatsApp professionnel configuré dans PUBLIC_CONTACT_URL ; vérifier le siège, compléter les mentions éditeur, publication et hébergeur, confirmer les politiques commerciales et de confidentialité. Aucun tarif publié. Toute soumission HTTP est refusée. Pour activer un futur formulaire, intégrer le gestionnaire Resend existant lib/contact-handler.ts au Worker de production avec un formulaire dédié, l’expéditeur professionnel vérifié, la clé secrète côté Worker, le destinataire fixe et le binding de limitation. Vérifier la boîte en émission et réception avant activation. Ne jamais importer les variables ou le formulaire de simulation tels quels.
+
+INDEXING=off par défaut ; passer à approved après validation des canonicals, des anciennes URL et du domaine www. Rediriger le domaine nu vers www seulement lors de la bascule autorisée. Vérifier CPU et réponses sur Free, conserver l’ancienne configuration et préparer son rétablissement. Aucun domaine ni route n’est configuré par ce fichier.
+
+Candidat workers.dev : smarterlogicweb-recette, INDEXING=off, aucun domaine personnalisé. Les variantes avec barre finale des pages conservées redirigent en 308 vers leur URL canonique. Blog, villes, merci et formulaires sans équivalent restent en 404 pour les GET.
