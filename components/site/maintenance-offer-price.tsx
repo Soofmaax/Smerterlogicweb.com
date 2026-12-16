@@ -1,4 +1,4 @@
-const MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX = 99;
+import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX } from "@/config/service-update";
 
 export function MaintenanceOfferPrice({ en = false }: { en?: boolean }) {
   const price = new Intl.NumberFormat(en ? "en-IE" : "fr-FR", {

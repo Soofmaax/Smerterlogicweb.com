@@ -1,3 +1,4 @@
+import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX } from "@/config/service-update";
 import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import { QuickLinksEN } from "@/components/site/quick-links-en";
 import { SITE_URL, CONTACT_EMAIL, BRAND_NAME } from "@/config/site";
 
 const servicesTitle = "Website updates for local businesses";
-const servicesDescription = "Update your website and Google Business Profile: hours, information and photos. One-off service at €99 excl. VAT. New websites and redesigns quoted separately.";
+const servicesDescription = `Update your website and Google Business Profile: hours, information and photos. One-off service at €${MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} excl. VAT. New websites and redesigns quoted separately.`;
 
 export const metadata = {
   title: servicesTitle,
@@ -49,7 +50,7 @@ export default function ServicesPage() {
           Keep your hours, information and photos up to date on your website and on Google. Need a new site or a redesign? Ask for a separate quote.
         </p>
         <Button asChild className="mt-5">
-          <Link href="#accompagnement">See the €99 excl. VAT offer</Link>
+          <Link href="#accompagnement">See the €{MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} excl. VAT offer</Link>
         </Button>
       </div>
 
@@ -89,8 +90,14 @@ export default function ServicesPage() {
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
             <li>One existing page and one Google Business Profile.</li>
             <li>Hours, information and photos updated from supplied materials.</li>
-            <li>Excludes creation and redesign.</li>
+            <li>Access to both must already be available; creation and redesign are quoted separately.</li>
           </ul>
+          <p className="mt-3 text-sm text-muted-foreground">
+            A Google Business Profile is free. The €{MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} excl. VAT covers my work, not a Google fee.{" "}
+            <a href="https://support.google.com/business/answer/7163406?hl=en" className="text-primary underline underline-offset-4">
+              Google’s guidance on working with a provider
+            </a>
+          </p>
           <Button asChild className="mt-4" variant="outline">
             <Link href="/en/contact">Ask about a website update</Link>
           </Button>
