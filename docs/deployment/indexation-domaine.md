@@ -7,11 +7,11 @@ La variante conserve le noindex partout. Une fois le design et le domaine canoni
 3. Avant activation puis après, contrôler sur les deux hôtes les réponses GET de /, /en, /contact, /robots.txt, /sitemap.xml et une URL inconnue : statut, corps HTML, directives HTTP, liens absolus et 404. Tester les deux ordres de visite pour détecter une fuite de cache.
 4. Soumettre le sitemap du domaine officiel après contrôle. Pour revenir en arrière, restaurer la version précédente avec noindex, invalider les réponses mises en cache et répéter les contrôles.
 
-## Premier lot, désactivé par défaut
+## Premier lot : activation sur le domaine officiel
 
-Une fois les pages relues et la publication approuvée, activer explicitement
-`SLW_PUBLIC_INDEXING=on` dans les Variables **d’exécution** du Worker Cloudflare,
-sans toucher aux DNS. Seuls les 12 chemins publics validables, sur
+Après validation des pages et de leur ouverture à Google, la branche déployée
+déclare `SLW_PUBLIC_INDEXING=on` dans `wrangler.jsonc`. La valeur est ainsi
+réappliquée à chaque déploiement sans changement DNS. Seuls les 12 chemins publics validables, sur
 `www.smarterlogicweb.com`, peuvent devenir indexables. Le site de recette,
 les hôtes inattendus, les pages d’administration, de confirmation et les pages
 locales ou articles non revus restent inchangés. Le sitemap live est limité
@@ -21,4 +21,4 @@ Après activation autorisée : vérifier les pages, le robots.txt réellement
 servi (Cloudflare peut le compléter), le sitemap et le noindex sur workers.dev.
 Vérifier aussi les 404, les redirections apex vers www et l’alternance FR/EN.
 Ne soumettre le sitemap à la propriété Search Console convenable qu’après
-ces contrôles. Retirer la variable pour rétablir les protections.
+ces contrôles. Remettre `SLW_PUBLIC_INDEXING` à `off` dans `wrangler.jsonc` et redéployer pour rétablir les protections ; en urgence, revenir à la dernière version protégée.
