@@ -1,3 +1,4 @@
+import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -81,6 +82,7 @@ export default function ServicesPage() {
           <h3 className="font-heading text-xl font-semibold">
             Website and Google Business Profile update
           </h3>
+          <MaintenanceOfferPrice en />
           <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-foreground/80">
             <li>One existing page and one Google Business Profile.</li>
             <li>Hours, information and photos updated from supplied materials.</li>

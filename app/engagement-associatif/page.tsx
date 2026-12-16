@@ -111,6 +111,23 @@ export default function EngagementAssociatifPage() {
         </Reveal>
       </div>
 
+      <section aria-labelledby="mecenat-competences" className="mt-10 rounded-[24px] border bg-card p-6">
+        <h2 id="mecenat-competences" className="font-heading text-2xl font-semibold">
+          Mécénat de compétences
+        </h2>
+        <p className="mt-3 text-foreground/80">
+          Votre association porte un projet d&apos;intérêt général ? Selon le projet et mes
+          disponibilités, je peux étudier la possibilité de vous offrir une prestation web dans le
+          cadre d&apos;un mécénat de compétences.
+        </p>
+        <p className="mt-3 text-foreground/80">
+          Le mécénat est distinct d&apos;une prestation facturée. Nous vérifions ensemble
+          l&apos;éligibilité de l&apos;association et les modalités avant de nous engager. Si les
+          conditions sont réunies, l&apos;association délivre un reçu fiscal à l&apos;entreprise
+          donatrice.
+        </p>
+      </section>
+
       {/* Mes Engagements */}
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         {[
