@@ -1,3 +1,4 @@
+import { PUBLIC_WHATSAPP_URL } from "@/config/whatsapp";
 import { Reveal } from "@/components/site/reveal";
 import { BookingButton } from "@/components/site/booking-modal";
 import { FinalCTA } from "@/components/site/final-cta";
@@ -39,7 +40,7 @@ export default function AssociationApplicationENPage() {
             goals and constraints so we can discuss what is possible.
           </p>
         </Reveal>
-        <a className="underline" href="https://wa.me/33744407973">Discuss your project on WhatsApp</a>
+        <a className="underline" href={PUBLIC_WHATSAPP_URL}>Discuss your project on WhatsApp</a>
       </div>
 
       <FinalCTA />

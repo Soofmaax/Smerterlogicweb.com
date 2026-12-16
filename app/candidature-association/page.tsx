@@ -1,3 +1,4 @@
+import { PUBLIC_WHATSAPP_URL } from "@/config/whatsapp";
 import { Reveal } from "@/components/site/reveal";
 import { BookingButton } from "@/components/site/booking-modal";
 import { FinalCTA } from "@/components/site/final-cta";
@@ -38,7 +39,7 @@ export default function CandidatureAssociationPage() {
             Vous représentez une association, un collectif ou un projet à impact et vous avez besoin d’un site ? Décrivez votre situation, vos objectifs et vos contraintes pour échanger sur les possibilités.
           </p>
         </Reveal>
-        <a className="underline" href="https://wa.me/33744407973">Parler de votre projet sur WhatsApp</a>
+        <a className="underline" href={PUBLIC_WHATSAPP_URL}>Parler de votre projet sur WhatsApp</a>
       </div>
 
       <FinalCTA />

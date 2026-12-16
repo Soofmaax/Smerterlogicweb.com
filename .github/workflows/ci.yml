@@ -29,13 +29,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Setup Node
-        uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
-
-      - name: Install cspell dictionaries (FR/EN + software terms)
-        run: npm install --no-save @cspell/dict-fr-fr @cspell/dict-en_us @cspell/dict-software-terms
+          node-version: 24.22.3
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Spell Check
         uses: streetsidesoftware/cspell-action@v8
@@ -57,47 +56,38 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24.22.3
+          cache: pnpm
 
-      # Enforce lockfile on protected branches, but still allow PRs to generate it once for CI
-      - name: Ensure lockfile exists on main (generate if missing)
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm test:ci
+      - run: pnpm cf:build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: pnpm exec wrangler deploy --dry-run --outdir /tmp/worker-dry-run
+        env:
+          WRANGLER_SEND_METRICS: "false"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Check local Worker journeys
+        env:
+          WRANGLER_SEND_METRICS: "false"
         run: |
-          if [ ! -f package-lock.json ]; then
-            echo "Warning: package-lock.json is missing on main/master. Generating one for this CI run. Please commit it."
-            npm i --package-lock-only
-          fi
-
-      - name: Generate package-lock.json if missing (PRs/feature branches)
-        if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master'
-        run: |
-          if [ ! -f package-lock.json ]; then
-            echo "package-lock.json missing. Generating one for this CI run (please commit it in your PR)."
-            npm i --package-lock-only
-          fi
-
-      - name: Install dependencies (npm ci with lockfile)
-        run: npm ci
-
-      - name: Prettier Check
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ] || [ "$GITHUB_REF" = "refs/heads/master" ]; then
-            npm run format:check
-          else
-            echo "Skipping Prettier check on non-main branch: $GITHUB_REF"
-          fi
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Tests
-        run: npm run test:ci
-
-      - name: Build (type-check included)
-        run: npm run build
+          pnpm exec wrangler dev --local --port 8787 > /tmp/worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/robots.txt
+          python tests/worker_journey.py
 
       # If build fails, upload .next artifacts to help diagnose
       - name: Upload .next debug artifacts (on failure)
@@ -110,24 +100,17 @@ jobs:
           if-no-files-found: ignore
 
   security_audit:
-    name: npm audit (production)
+    name: Audit locked production dependencies
     runs-on: ubuntu-latest
     needs: [build]
     steps:
       - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
-
-      - name: Generate package-lock.json if missing
-        run: |
-          if [ ! -f package-lock.json ]; then
-            echo "package-lock.json missing. Generating one for this audit run."
-            npm i --package-lock-only
-          fi
-
-      - run: npm ci --omit=dev
-      - run: npm audit --audit-level=high || true
+          node-version: 24.22.3
+      - run: pnpm audit --prod --audit-level=high
+        continue-on-error: true
 
   sbom:
     name: Generate SBOM
@@ -135,26 +118,14 @@ jobs:
     needs: [build]
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: anchore/sbom-action@v0
         with:
-          node-version: 20
-
-      - name: Generate package-lock.json if missing
-        run: |
-          if [ ! -f package-lock.json ]; then
-            echo "package-lock.json missing. Generating one for this SBOM run."
-            npm i --package-lock-only
-          fi
-
-      - run: npm ci
-
-      - name: CycloneDX SBOM
-        uses: CycloneDX/gh-node-module-generatebom@v1
-        with:
-          output: ./bom.xml
-
-      - name: Upload SBOM
-        uses: actions/upload-artifact@v5
+          path: .
+          format: cyclonedx-xml
+          output-file: bom.xml
+          upload-artifact: false
+          upload-release-assets: false
+      - uses: actions/upload-artifact@v5
         with:
           name: sbom
           path: bom.xml
