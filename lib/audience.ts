@@ -1,4 +1,5 @@
 const SCRIPT_ID = "slw-gtm";
+export const CONSENT_TRIGGER_ID = "audience-preferences-trigger";
 export const CONSENT_EVENT = "cookie-consent:open";
 export const CONSENT_COOKIE = "slw_audience_v1";
 
