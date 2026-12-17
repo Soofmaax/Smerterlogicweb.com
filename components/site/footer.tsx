@@ -90,7 +90,7 @@ export function Footer() {
             </p>
             {/* Google Reviews badge */}
             <div className="mt-4">
-              <GoogleReviewsBadge />
+              <GoogleReviewsBadge showProfileLink />
             </div>
           </div>
 

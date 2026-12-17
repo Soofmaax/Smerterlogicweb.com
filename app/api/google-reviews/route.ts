@@ -1,4 +1,5 @@
 // cspell:disable-file
+import { businessProfileUrl, businessPlaceId, validSummary } from "@/lib/google-review-summary";
 import { NextResponse } from "next/server";
 import { getClientIpFromHeaders } from "@/lib/security";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -36,22 +37,13 @@ export async function GET(req: Request) {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
 
-  if (!apiKey || !placeId) {
-    // Fallback neutre quand les identifiants ne sont pas configurés :
-    // aucun avis n'est renvoyé pour éviter d'afficher des témoignages fictifs.
-    const fallback = {
-      rating: 0,
-      total: 0,
-      reviews: [],
-      placeId: "",
-      mapsUrl: "#",
-    };
-    return NextResponse.json(fallback, { status: 200 });
+  if (!apiKey || placeId !== businessPlaceId) {
+    return NextResponse.json(null);
   }
 
   const url = new URL("https://maps.googleapis.com/maps/api/place/details/json");
   url.searchParams.set("place_id", placeId);
-  url.searchParams.set("fields", "rating,user_ratings_total,reviews");
+  url.searchParams.set("fields", "place_id,rating,user_ratings_total,reviews");
   url.searchParams.set("key", apiKey);
 
   try {
@@ -60,22 +52,22 @@ export async function GET(req: Request) {
       next: { revalidate: 0 },
     });
     if (!res.ok) {
-      const text = await res.text();
-      return NextResponse.json({ error: `Upstream error: ${res.status} ${text}` }, { status: 502 });
+      return NextResponse.json({ error: "places_unavailable" }, { status: 502 });
     }
     const data = await res.json();
-
-    if (data.status && data.status !== "OK" && !data.result) {
-      return NextResponse.json({ error: `Places error: ${data.status}` }, { status: 502 });
+    if (data.status !== "OK") {
+      return NextResponse.json({ error: "places_unavailable" }, { status: 502 });
     }
-
-    const result = data.result || {};
-    const rating: number = result.rating ?? 0;
-    const total: number = result.user_ratings_total ?? 0;
+    const result = data.result;
+    if (result?.place_id !== placeId || !validSummary(result.rating, result.user_ratings_total)) {
+      return NextResponse.json(null);
+    }
+    const { rating, user_ratings_total: total } = result;
     const reviews: GooglePlaceReview[] = Array.isArray(result.reviews) ? result.reviews : [];
 
     // Map to a compact shape and sort by rating desc then time desc
     const mapped = reviews
+      .filter(r => r && typeof r.author_name === "string" && validSummary(r.rating, 1))
       .map((r) => ({
         author: r.author_name,
         avatar: r.profile_photo_url,
@@ -97,7 +89,7 @@ export async function GET(req: Request) {
         total,
         reviews: mapped,
         placeId,
-        mapsUrl: `https://www.google.com/maps/place/?q=place_id:${placeId}`,
+        mapsUrl: businessProfileUrl,
       },
       {
         headers: {
@@ -107,7 +99,7 @@ export async function GET(req: Request) {
         },
       }
     );
-  } catch (err: any) {
-    return NextResponse.json({ error: err?.message || "Unknown error" }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "places_unavailable" }, { status: 500 });
   }
 }
