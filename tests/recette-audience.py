@@ -21,14 +21,30 @@ def run(browser, width, english):
     refuse="Decline" if english else "Refuser"
     page.goto(BASE+home+"?email=private%40example.test#private")
     expect(page.get_by_role("button",name=accept,exact=True)).to_be_visible(timeout=25000)
+    panel = page.get_by_role("region", name="Audience measurement" if english else "Mesure d’audience")
+    assert not panel.evaluate("el => el.contains(document.activeElement)")
     assert not hits and not page.locator("#slw-gtm").count()
     page.get_by_role("button",name=refuse,exact=True).click()
     page.goto(BASE+contact+"?email=private%40example.test#private")
     manage=page.get_by_role("button",name="Manage cookies" if english else "Gérer les cookies")
     expect(manage).to_be_visible()
     assert not hits and not page.locator("#slw-gtm").count()
-    manage.click()
-    page.get_by_role("button",name=accept,exact=True).click()
+    def open_preferences():
+        manage.press("Enter")
+        expect(panel).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(panel.get_by_role("link")).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(panel.get_by_role("button", name=refuse, exact=True)).to_be_focused()
+
+    open_preferences()
+    page.keyboard.press("Enter")
+    expect(manage).to_be_focused()
+    open_preferences()
+    page.keyboard.press("Tab")
+    expect(panel.get_by_role("button", name=accept, exact=True)).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(manage).to_be_focused()
     expect(page.locator("#slw-gtm")).to_have_count(1)
     events=lambda:page.evaluate("(window.dataLayer || []).filter(r => typeof r.event === 'string')")
     assert [r["event"] for r in events()]==["gtm.js","slw_analytics_init","slw_page_view"],events()
@@ -58,12 +74,23 @@ def run(browser, width, english):
         assert len([r for r in events() if r["event"] == "slw_page_view"]) == 2, events()
         assert events()[-1]["slw_page_location"]==BASE+"/services"
     page.evaluate("document.cookie='_ga=demo; Path=/';document.cookie='_ga_LOCALTEST=demo; Path=/';")
-    page.get_by_role("button",name="Manage cookies" if english else "Gérer les cookies").click()
+    open_preferences()
     with page.expect_navigation():
-        page.get_by_role("button",name=refuse,exact=True).click()
+        page.keyboard.press("Enter")
+    expect(manage).to_be_focused()
     expect(page.locator("#slw-gtm")).to_have_count(0)
     assert not [c for c in context.cookies() if c["name"].startswith("_ga")]
     assert len(hits)==1 and "gtm.js?id=GTM-LOCALTEST" in hits[0],hits
+    if width == 390:
+        page.get_by_role("button", name="Open menu" if english else "Ouvrir le menu").press("Enter")
+    page.get_by_role("link", name="Basculer en français" if english else "Switch to English").press("Enter")
+    expect(page.locator("html")).to_have_attribute("lang", "fr" if english else "en")
+    translated_trigger = page.get_by_role("button", name="Gérer les cookies" if english else "Manage cookies")
+    translated_trigger.press("Enter")
+    translated_panel = page.get_by_role("region", name="Mesure d’audience" if english else "Audience measurement")
+    expect(translated_panel).to_be_focused()
+    translated_panel.get_by_role("button", name="Refuser" if english else "Decline").press("Enter")
+    expect(translated_trigger).to_be_focused()
     context.close()
     print(f"PASS {width}px {('EN' if english else 'FR')}: absence/refus, accord, clics, absence d’URL brute, retrait")
 

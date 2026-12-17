@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { audienceEnabled } from "@/components/site/audience-measurement";
-import { CONSENT_EVENT } from "@/lib/audience";
+import { CONSENT_EVENT, CONSENT_TRIGGER_ID } from "@/lib/audience";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
@@ -176,13 +176,10 @@ export function Footer() {
                   <button
                     type="button"
                     className="text-muted-foreground transition-colors hover:text-foreground"
-                    onClick={() => {
-                      try {
-                        window.dispatchEvent(new Event(CONSENT_EVENT));
-                      } catch {
-                        // ignore
-                      }
-                    }}
+                    id={CONSENT_TRIGGER_ID}
+                    onClick={(event) => event.currentTarget.dispatchEvent(
+                      new Event(CONSENT_EVENT, { bubbles: true }),
+                    )}
                   >
                     {t.legal.cookies}
                   </button>
