@@ -74,7 +74,7 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
       intro: "Café de Papà a des boutiques physiques et un catalogue en ligne. Sur le web, le défi est le même qu’au comptoir : aider quelqu’un à choisir son café sans supposer qu’il connaît déjà les origines ou les moutures.",
       sections: [
         { title: "Aider à choisir avant de parler de paiement", paragraphs: [
-          "La rubrique Cafés réunit les références en grains ou moulues et les distingue des capsules. Le visiteur peut partir d’une origine ou d’un profil aromatique. L’aide sur la mouture répond à une autre question très concrète : quel choix faire avec la cafetière que j’ai chez moi ?",
+          "La rubrique Cafés réunit les références en grains ou moulues et les distingue des capsules. Sous le nom de chaque café, une ligne décrit ses arômes. Sur mobile, on peut comparer le chocolat noir et le caramel du café du Pérou aux fruits rouges et au praliné du café de Colombie avant d’ouvrir une fiche. L’aide sur la mouture répond à une autre question très concrète : quel choix faire avec la cafetière que j’ai chez moi ?",
         ] },
         { title: "Garder les boutiques et l’origine visibles", paragraphs: [
           "Le café du Pérou permet de raconter l’origine du produit et de donner un contexte à la fiche, au-delà du prix et du format. Les pages des boutiques donnent un autre point d’entrée pour les clients qui préfèrent voir les produits ou demander conseil en personne.",
@@ -98,7 +98,7 @@ const copy: Record<CaseKey, Record<CaseLanguage, CaseCopy>> = {
       intro: "Café de Papà has physical stores and an online catalogue. Both have the same challenge: help someone choose coffee without assuming they already know the origins or grind options.",
       sections: [
         { title: "Help customers choose before checkout", paragraphs: [
-          "The coffee category brings whole-bean and ground options together while keeping capsules separate. Visitors can start from an origin or a flavour profile. Grind guidance answers a practical question: which option suits the brewer I have at home?",
+          "The coffee category brings whole-bean and ground options together while keeping capsules separate. A line beneath each coffee’s name describes its tasting notes. On mobile, shoppers can compare the Peruvian coffee’s dark chocolate and caramel notes with the Colombian coffee’s red fruit and praline notes before opening a product page. Grind guidance answers a practical question: which option suits the brewer I have at home?",
         ] },
         { title: "Keep origin and shop information easy to find", paragraphs: [
           "The Peruvian coffee offers a way to explain where the product comes from, beyond its price and bag size. Dedicated shop pages help visitors who prefer to see the products or ask for advice in person.",
