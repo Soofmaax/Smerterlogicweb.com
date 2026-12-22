@@ -1,0 +1,53 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:smarterlogicweb.com:ressources-publiques",
+      "displayName": "Smarter Logic Web — services et réalisations",
+      "type": "application/ld+json",
+      "representativeQueries": [
+        "Comment faire créer un site vitrine pour un commerce à Paris ?",
+        "Que comprend la mise à jour de mon site et de ma fiche Google ?",
+        "Où consulter les réalisations de Smarter Logic Web ?"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Ressources publiques de Smarter Logic Web",
+        "inLanguage": "fr",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Smarter Logic Web",
+            "url": "https://www.smarterlogicweb.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mise à jour du site et de la fiche Google",
+            "url": "https://www.smarterlogicweb.com/services"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Création de site vitrine à Paris",
+            "url": "https://www.smarterlogicweb.com/creation-site-internet/paris"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Réalisations de Smarter Logic Web",
+            "url": "https://www.smarterlogicweb.com/projets"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Fiche Google ou site web pour votre commerce ?",
+            "url": "https://www.smarterlogicweb.com/blog/fiche-google-ou-site-web-commerce"
+          }
+        ]
+      }
+    }
+  ]
+}

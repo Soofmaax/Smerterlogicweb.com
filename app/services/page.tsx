@@ -7,8 +7,8 @@ import { MaintenanceOfferPrice } from "@/components/site/maintenance-offer-price
 import { MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX, serviceUpdateCopy as copy } from "@/config/service-update";
 import { SITE_URL, CONTACT_EMAIL, BRAND_NAME, COMPANY_NAME } from "@/config/site";
 
-const servicesTitle = copy.title;
-const servicesDescription = `Actualisez les horaires, infos et photos sur votre site et votre fiche Google. Prestation ponctuelle à ${MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} € HT. Création et refonte sur devis.`;
+const servicesTitle = `Site et fiche Google • Mise à jour à ${MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX} € HT`;
+const servicesDescription = `Pour votre commerce, actualisez horaires, informations et photos sur une page et une fiche Google existantes. Sans abonnement. Création de site à Paris sur devis.`;
 
 export const metadata = {
   title: servicesTitle,
@@ -20,6 +20,7 @@ export const metadata = {
       "en-US": "/en/services",
     },
   },
+  twitter: { title: servicesTitle, description: servicesDescription, card: "summary_large_image", images: ["/opengraph-image"] },
   openGraph: {
     url: `${SITE_URL}/services`,
     title: `${servicesTitle} | ${BRAND_NAME}`,
@@ -30,15 +31,27 @@ export const metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: ["Mise à jour de site web et fiche Google", "Création de site vitrine", "Refonte de site web"],
+  name: copy.title,
+  url: `${SITE_URL}/services#accompagnement`,
+  description: copy.included.join(" "),
+  offers: {
+    "@type": "Offer",
+    name: "Mise à jour ponctuelle sans abonnement",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      price: MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX,
+      priceCurrency: "EUR",
+      valueAddedTaxIncluded: false,
+    },
+  },
   provider: {
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     name: COMPANY_NAME,
     url: SITE_URL,
     areaServed: "France",
   },
   areaServed: {
-    "@type": "AdministrativeArea",
+    "@type": "Country",
     name: "France",
   },
 };
@@ -85,6 +98,9 @@ export default function ServicesPage() {
             <p className="text-sm font-medium text-muted-foreground">Exemple</p>
             <h2 id="example" className="mt-2 font-heading text-2xl font-semibold">{copy.exampleTitle}</h2>
             <p className="mt-4 leading-relaxed text-foreground/80">{copy.example}</p>
+            <Link href="/blog/fiche-google-ou-site-web-commerce" prefetch={false} className="mt-3 inline-block text-primary underline">
+              Que vérifier sur votre fiche Google et votre site avant de demander une mise à jour ?
+            </Link>
           </section>
         </div>
       </section>

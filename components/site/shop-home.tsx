@@ -10,12 +10,12 @@ export function ShopHome({ en }: { en: boolean }) {
   const expertise = (
     <section className="mx-auto max-w-3xl py-8 text-center">
       <h2 className="font-heading text-3xl font-semibold md:text-4xl">
-        {en ? "Website design for local businesses" : "Mon expertise au service des commerces"}
+        {en ? "Website design for local businesses" : "Quel site choisir pour votre commerce ?"}
       </h2>
       <p className="mt-3 text-foreground/80">
         {en
           ? "From a shop window online to a product catalogue, the design starts with what your customers need to find."
-          : "De la vitrine au catalogue de produits, la conception part de ce que vos clients viennent chercher."}
+          : (<>Pour présenter vos prestations et guider les clients jusqu’à votre porte, découvrez la <Link href="/creation-site-internet/paris" prefetch={false} className="underline">création de site vitrine à Paris</Link>. Pour vendre en ligne, consultez l’<Link href="/services#boutique" prefetch={false} className="underline">offre de boutique WooCommerce</Link>.</>)}
       </p>
     </section>
   );
@@ -42,12 +42,12 @@ export function ShopHome({ en }: { en: boolean }) {
         >
           {en
             ? "Website creation and updates for local shops"
-            : "Création et mise à jour de sites web pour les commerces de proximité"}
+            : "Création et mise à jour de sites web pour les commerces à Paris"}
         </h1>
         <p className="mt-5 max-w-2xl text-lg">
           {en
             ? "Help customers find your services, check opening hours and get in touch before visiting."
-            : "Présentez vos services, affichez vos horaires et donnez à vos clients un moyen simple de vous contacter avant leur visite."}
+            : "Votre client cherche une boutique ouverte aujourd’hui, un produit à retirer ou un moyen de vous appeler ? Je crée votre site sur devis ou je mets à jour votre page et votre fiche Google."}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button
@@ -81,7 +81,7 @@ export function ShopHome({ en }: { en: boolean }) {
         <p className="mt-3">
           {en
             ? "Before making the trip, customers can check your opening hours, browse your services and find out how to reach you."
-            : "Avant de se déplacer, vos clients peuvent consulter vos horaires, découvrir vos prestations et savoir comment vous joindre."}
+            : "Votre fiche Google indique où vous trouver. Sur votre site, précisez par exemple quelles commandes retirer sur place, à quelle entrée et pendant quels créneaux."}
         </p>
       </section>
       {en && expertise}

@@ -11,7 +11,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
         <p className="my-4">
           {en
             ? "A business website presenting street reservation and logistics services for film shoots and events."
-            : "Un site vitrine qui présente les prestations de ventousage et de logistique pour les tournages et les événements."}
+            : "Pour préparer un tournage, la régie choisit sa prestation et retrouve les éléments à transmettre pour un devis, dont le lieu, les dates et les contraintes."}
         </p>
         <Link prefetch={full ? undefined : false} href={casePath("bms", language)} className="mb-2 block text-primary underline">
           {en ? "Read the BMS Ventousage case study" : "Lire le cas BMS Ventousage"}
@@ -19,13 +19,14 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
         <a className="text-primary underline" href={getCase("bms", language).website.href}>
           {en ? "Visit the BMS website" : "Visiter le site de BMS"}
         </a>
+        {!en && <Link prefetch={false} className="mt-2 block underline" href="/services#vitrine">Créer un site pour présenter mes prestations</Link>}
       </article>
       <article id="cafe" className="scroll-mt-32 card-elevated rounded-[28px] border bg-card p-6">
         <h3 className="font-heading text-2xl">Café de Papà</h3>
         <p className="my-4">
           {en
             ? "A WooCommerce shop with a product catalogue and pickup information."
-            : "Une boutique WooCommerce avec un catalogue de produits et des informations de retrait."}
+            : "Le catalogue WooCommerce distingue grains, café moulu et capsules. Le client peut comparer les arômes puis consulter les modalités de retrait."}
         </p>
         <Link prefetch={full ? undefined : false} href={casePath("cafe", language)} className="mb-2 block text-primary underline">
           {en ? "Read the Café de Papà case study" : "Lire le cas Café de Papà"}
@@ -33,6 +34,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
         <a className="text-primary underline" href={getCase("cafe", language).website.href}>
           {en ? "Visit the shop" : "Visiter la boutique"}
         </a>
+        {!en && <Link prefetch={false} className="mt-2 block underline" href="/services#boutique">Étudier un projet de boutique en ligne</Link>}
       </article>
       {!en && (
         <article id="charlotte" className="scroll-mt-32 card-elevated rounded-[28px] border bg-card p-6">
@@ -42,6 +44,7 @@ export function ProjectCards({ en, full = false }: { en: boolean; full?: boolean
             Lire le cas Charlotte Fleury
           </Link>
           <a className="text-primary underline" href={charlotteCase.website.href}>{charlotteCase.website.label}</a>
+          <Link prefetch={false} className="mt-2 block underline" href="/creation-site-internet/paris">Présenter mes réalisations sur un site vitrine à Paris</Link>
         </article>
       )}
       {full && (
