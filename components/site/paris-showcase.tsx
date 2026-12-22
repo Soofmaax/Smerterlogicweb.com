@@ -14,6 +14,7 @@ export const parisShowcaseMetadata: Metadata = {
   title: copy.title,
   description: copy.description,
   alternates: { canonical: copy.path },
+  twitter: { title: copy.title, description: copy.description, card: "summary_large_image", images: ["/opengraph-image"] },
   openGraph: { title: copy.title, description: copy.description, url: absoluteUrl(copy.path), locale: "fr_FR" },
 };
 

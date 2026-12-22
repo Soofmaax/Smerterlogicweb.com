@@ -1,3 +1,4 @@
+import { absoluteUrl } from "@/config/site";
 import Link from "next/link";
 
 export type BreadcrumbItem = {
@@ -17,7 +18,7 @@ export function Breadcrumbs({ items, className }: { items: BreadcrumbItem[]; cla
         position: i + 1,
         name: it.label,
       };
-      if (it.href) el.item = it.href;
+      if (it.href) el.item = absoluteUrl(it.href);
       return el;
     }),
   };
@@ -45,7 +46,7 @@ export function Breadcrumbs({ items, className }: { items: BreadcrumbItem[]; cla
           })}
         </ol>
       </nav>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
 }

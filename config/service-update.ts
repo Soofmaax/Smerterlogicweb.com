@@ -1,8 +1,8 @@
 export const MAINTENANCE_OFFER_PRICE_EUR_EXCL_TAX = 39;
 
 export const serviceUpdateCopy = {
-  "title": "Mise à jour de site web pour commerces",
-  "intro": "Vos horaires ou vos photos ont changé ? Je mets les mêmes informations à jour sur votre site et votre fiche Google, sans refaire le site.",
+  "title": "Mise à jour du site et de la fiche Google de votre commerce",
+  "intro": "Je mets à jour les horaires, les informations et les photos d’une page de votre site et d’une fiche Google existantes à partir des éléments que vous fournissez.",
   "action": "Demander une mise à jour",
   "toSend": "Envoyez le lien de votre site, celui de votre fiche Google et ce qui doit changer. Les accès et les éléments doivent être prêts.",
   "included": [
@@ -11,7 +11,7 @@ export const serviceUpdateCopy = {
     "La mise à jour des horaires, des informations et des photos à partir de vos éléments."
   ],
   "exampleTitle": "Un changement d’horaires, aux deux endroits",
-  "example": "Par exemple, une boutique ouvre désormais le dimanche. Elle envoie ses nouveaux horaires et une photo de sa devanture. Je mets ces informations à jour sur sa page et sur sa fiche Google.",
+  "example": "Votre boutique ouvre le dimanche pour les fêtes ? Indiquez les dates, les créneaux et le retour aux horaires habituels. Je corrige votre page et je renseigne les horaires exceptionnels sur votre fiche. Google peut encore devoir valider la modification.",
   "process": [
     "Vous envoyez les deux liens et les éléments à modifier.",
     "Je confirme que les modifications entrent dans le forfait et vous indique les accès nécessaires.",
