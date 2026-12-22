@@ -1,8 +1,10 @@
 """Run against Wrangler dev --local --local-protocol https --port 8199."""
+import json
 import os
 import unittest
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -40,6 +42,8 @@ class PublicWorkerRobots(unittest.TestCase):
                     page.route("**/*", lambda route: route.continue_()
                                if urlsplit(route.request.url).hostname in hosts else route.abort())
                     origin = "https://" + host
+                    if host == PUBLIC and indexing_on:
+                        self.check_ard(page, origin)
                     eligible = ("/", "/services", "/blog", "/blog/charlotte-fleury-site-vitrine",
                                 "/en", "/en/services", "/en/blog", PARIS)
                     excluded = ("/creation-site-internet/niort", "/refonte-web/paris", "/blog/archives")
@@ -66,6 +70,26 @@ class PublicWorkerRobots(unittest.TestCase):
                         self.assertTrue(page.evaluate("window.__clientNavigation === true"))
                     page.close()
             browser.close()
+
+    def check_ard(self, page, origin):
+        sitemap = page.goto(origin + "/sitemap.xml")
+        urls = {node.text for node in ElementTree.fromstring(sitemap.body()).findall("./{*}url/{*}loc")}
+        self.assertEqual(len(urls), 21)
+        response = page.goto(origin + "/.well-known/ard.json")
+        self.assertEqual(response.status, 200)
+        self.assertEqual(response.headers["content-type"].split(";")[0], "application/json")
+        manifest = json.loads(response.body())
+        self.assertEqual(manifest["specVersion"], "0.91")
+        self.assertEqual(len(manifest["entries"]), 1)
+        entry = manifest["entries"][0]
+        self.assertNotIn("url", entry)
+        self.assertEqual(entry["type"], "application/ld+json")
+        self.assertEqual(entry["data"]["@type"], "ItemList")
+        items = entry["data"]["itemListElement"]
+        self.assertTrue(items)
+        for position, item in enumerate(items, 1):
+            self.assertEqual(item["position"], position)
+            self.assertIn(item["url"], urls)
 
     def check_meta(self, values, restricted, path):
         # Paris is prerendered with neutral metadata and is protected by HTTP.

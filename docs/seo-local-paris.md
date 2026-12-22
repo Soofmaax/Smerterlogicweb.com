@@ -69,3 +69,20 @@ Conserver la sortie avant puis après mise en ligne autorisée. Un agent simulé
 - À J0, exporter les 28 jours complets précédents dans Search Console, recherche Web, France, mobile puis tous appareils, par URL. Séparer marque et hors marque, puis création de site à Paris et mise à jour de fiche. Comparer clics, impressions, CTR et position sur 28 jours complets après réexploration. Garder les volumes et signaler saisonnalité et faibles effectifs. Vérifier indexation et canonical choisie pour chaque page.
 - Dans GA4, comparer les mêmes périodes par page de destination et source/support de session. Distinguer recherche naturelle et référents visibles tels que chatgpt.com. Suivre la part des sessions avec au moins un `contact_click` par méthode, sur les sessions mesurées du segment. Un clic ne confirme aucune prise de commande. Les refus et les référents absents limitent la couverture. Voir [le protocole de consentement](audience-ga4.md).
 - Pour les réponses génératives, répéter les mêmes questions datées sur les deux offres, en français et à localisation constante. Consigner URL citée, exactitude du prix HT et périmètre. Distinguer citation, visite et prise de contact. Aucun envoi de données personnelles.
+
+## Manifeste ARD et Lighthouse 13.9.0
+
+Le rapport PageSpeed fourni pour l’accueil canonique du 22 décembre 2026 indique quatre scores de 100 et 2/3 en navigation agentique. Le chargement du manifeste a échoué avant validation. Au commit `031d68c`, aucun manifeste ARD n’était présent. Le Worker local répondait 404 HTML aux deux chemins de découverte. Sans signal explicite, Lighthouse 13.9.0 a classé ce 404 comme non applicable. Le statut précis reçu par PageSpeed reste inconnu car le proxy empêche la vérification en production.
+
+Le fichier statique `public/.well-known/ard.json` contient une seule ressource JSON-LD intégrée, une liste de cinq pages publiques. Aucune interface d’action, donnée de contact privée ou URL hors sitemap. Aucun changement de robots.txt, des règles d’indexation ou du code client. Les agents peuvent le découvrir directement sans lien de préchargement.
+
+Pour isoler l’effet du fichier, le même Worker compilé a été testé avant et après ajout du fichier dans les assets locaux. Le GET renvoie 200 et application/json. Le validateur ConformanceTester de Lighthouse 13.9.0 ne signale aucune erreur ni aucun avertissement. L’entrée passe aussi le schéma Draft 2020-12 livré avec Lighthouse (`third-party/ard/spec/schemas/ard-entry.schema.json`). Le test `tests/public_worker_robots.py` contrôle la réponse du Worker et l’appartenance de chaque lien aux 21 URL du sitemap.
+
+| Accueil mobile local | Performances | Accessibilité | Bonnes pratiques | SEO | Navigation agentique |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Avant | 100 | 100 | 100 | 100 | 2/2 applicables |
+| Après, essai 1 | 99 | 100 | 100 | 100 | 3/3 |
+| Après, essai 2 | 100 | 100 | 100 | 100 | 3/3 |
+| Après, essai 3 | 100 | 100 | 100 | 100 | 3/3 |
+
+Lighthouse CLI 13.9.0, profil mobile par défaut, Chromium avec résolution locale du nom canonique vers le Worker HTTPS. L’audit `ard-schema` obtient 1/1 aux trois essais. Aucune requête ARD dans la liste des ressources du chargement normal. Après publication autorisée, vérifier le GET public et relancer PageSpeed mobile sur l’accueil canonique. Les résultats locaux ne garantissent pas le score en production.
